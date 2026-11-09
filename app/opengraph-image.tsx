@@ -105,7 +105,7 @@ export default function Image() {
               fontWeight: 700,
             }}
           >
-            PEC · CGPA 8.53 / 10 · 1,291 Tests Passing
+            PEC · CGPA 8.53 / 10 · 1,392 Tests Passing
           </div>
         </div>
 
@@ -140,7 +140,7 @@ export default function Image() {
               fontWeight: 500,
             }}
           >
-            Production LLM Applications · Hybrid RAG (pgvector + BM25) · In-Process Security Firewalls · 3 Published PyPI Packages
+            Production LLM Applications · Hybrid RAG (pgvector + BM25) · In-Process Security Firewalls · 4 Published PyPI Packages
           </div>
         </div>
 
