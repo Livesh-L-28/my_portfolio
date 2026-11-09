@@ -11,13 +11,14 @@ import {
   GraduationCap,
   Sparkles,
   Briefcase,
+  Play,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { PROFILE_LINKS } from "@/lib/links";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { CandidateExecutiveCard } from "@/components/home/CandidateExecutiveCard";
 import { Hero3DVisualizer } from "@/components/3d/Hero3DVisualizer";
-import { openResumeModal, openRecruiterModal } from "@/lib/recruiter";
+import { openResumeModal, openRecruiterModal, openPitchModal } from "@/lib/recruiter";
 import { playClickSound } from "@/lib/sound";
 
 export const Hero: React.FC = () => {
@@ -98,6 +99,20 @@ export const Hero: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
               <Briefcase className="h-4 w-4 text-indigo-200" />
               <span>For Recruiters</span>
+            </button>
+
+            {/* 60s Video Pitch Button */}
+            <button
+              type="button"
+              onClick={() => {
+                playClickSound();
+                openPitchModal();
+              }}
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-indigo-200/90 dark:border-indigo-800 bg-indigo-50/90 dark:bg-indigo-950/70 px-4 text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 transition-all font-sans shadow-xs active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              title="Watch 60-Second AI Systems Engineering Pitch"
+            >
+              <Play className="h-3.5 w-3.5 fill-indigo-600 dark:fill-indigo-400 text-indigo-600 dark:text-indigo-400" />
+              <span>60s Video Pitch</span>
             </button>
 
             <a

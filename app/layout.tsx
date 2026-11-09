@@ -9,6 +9,7 @@ import { KeyboardShortcutsModal } from "@/components/ui/KeyboardShortcutsModal";
 import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 import { ResumeModal } from "@/components/modals/ResumeModal";
 import { RecruiterQuickViewModal } from "@/components/modals/RecruiterQuickViewModal";
+import { PitchVideoModal } from "@/components/modals/PitchVideoModal";
 import { FloatingHireDock } from "@/components/ui/FloatingHireDock";
 import { PortfolioScene } from "@/components/scene/PortfolioScene";
 
@@ -267,6 +268,7 @@ export default function RootLayout({
           <KeyboardShortcutsModal />
           <ResumeModal />
           <RecruiterQuickViewModal />
+          <PitchVideoModal />
           <Navbar />
           <main className="flex-1 relative z-10">{children}</main>
           <Footer />

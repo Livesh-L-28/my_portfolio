@@ -10,9 +10,10 @@ import {
   FileDown,
   Mail,
   Sparkles,
+  Play,
 } from "lucide-react";
 import { PROFILE_LINKS } from "@/lib/links";
-import { RECRUITER_DATA, ATS_PLAIN_TEXT_RESUME, openResumeModal } from "@/lib/recruiter";
+import { RECRUITER_DATA, ATS_PLAIN_TEXT_RESUME, openResumeModal, openPitchModal } from "@/lib/recruiter";
 import { playClickSound } from "@/lib/sound";
 
 export const RecruiterQuickViewModal: React.FC = () => {
@@ -55,6 +56,13 @@ export const RecruiterQuickViewModal: React.FC = () => {
     setIsOpen(false);
     setTimeout(() => {
       openResumeModal();
+    }, 150);
+  };
+
+  const handleOpenPitch = () => {
+    setIsOpen(false);
+    setTimeout(() => {
+      openPitchModal();
     }, 150);
   };
 
@@ -299,7 +307,16 @@ export const RecruiterQuickViewModal: React.FC = () => {
 
             {/* Modal Action Footer */}
             <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/80 shrink-0">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleOpenPitch}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 px-3.5 py-2 text-xs font-sans font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 transition-all cursor-pointer shadow-xs active:scale-95"
+                >
+                  <Play className="h-3.5 w-3.5 fill-indigo-600 dark:fill-indigo-400 text-indigo-600 dark:text-indigo-400" />
+                  <span>Watch 60s Pitch</span>
+                </button>
+
                 <button
                   type="button"
                   onClick={handleOpenResume}

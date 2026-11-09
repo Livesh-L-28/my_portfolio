@@ -11,10 +11,11 @@ import {
   MapPin,
   Layers,
   ArrowRight,
+  Play,
 } from "lucide-react";
 import { ProfileAvatar } from "@/components/ui/ProfileAvatar";
 import { PROFILE_LINKS } from "@/lib/links";
-import { openResumeModal, openRecruiterModal, ATS_PLAIN_TEXT_RESUME } from "@/lib/recruiter";
+import { openResumeModal, openRecruiterModal, openPitchModal, ATS_PLAIN_TEXT_RESUME } from "@/lib/recruiter";
 import { playSuccessChord } from "@/lib/sound";
 
 export const CandidateExecutiveCard: React.FC = () => {
@@ -42,6 +43,11 @@ export const CandidateExecutiveCard: React.FC = () => {
   const handleOpenResume = (e: React.MouseEvent) => {
     e.preventDefault();
     openResumeModal();
+  };
+
+  const handleOpenPitch = (e: React.MouseEvent) => {
+    e.preventDefault();
+    openPitchModal();
   };
 
   return (
@@ -154,6 +160,17 @@ export const CandidateExecutiveCard: React.FC = () => {
           >
             <FileDown className="h-3.5 w-3.5 text-indigo-500" />
             <span>View Resume (PDF)</span>
+          </button>
+
+          {/* Button 3: 60s Video Pitch */}
+          <button
+            type="button"
+            onClick={handleOpenPitch}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/80 dark:bg-indigo-950/60 px-3.5 py-2.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 transition-all cursor-pointer shadow-xs active:scale-95"
+            title="Watch 60-Second Video Intro & Pitch"
+          >
+            <Play className="h-3.5 w-3.5 fill-indigo-600 dark:fill-indigo-400 text-indigo-600 dark:text-indigo-400" />
+            <span>60s Pitch</span>
           </button>
 
           {/* Button 3: 1-Click Copy ATS Brief */}

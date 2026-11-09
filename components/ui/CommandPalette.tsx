@@ -21,12 +21,13 @@ import {
   Package,
   Zap,
   Briefcase,
+  Play,
 } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { PROFILE_LINKS } from "@/lib/links";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { useSoundEnabled, toggleSound, playClickSound, playThemeSwitchSound } from "@/lib/sound";
-import { openRecruiterModal, openResumeModal } from "@/lib/recruiter";
+import { openRecruiterModal, openResumeModal, openPitchModal } from "@/lib/recruiter";
 
 interface CommandItem {
   id: string;
@@ -319,6 +320,20 @@ export const CommandPalette: React.FC = () => {
         playClickSound();
         setIsOpen(false);
         openResumeModal();
+      },
+    });
+
+    list.push({
+      id: "action-pitch-modal",
+      title: "Watch 60-Second AI Systems Engineering Pitch",
+      subtitle: "Video walkthrough on LLM architectures, in-process security & RAG",
+      category: "Actions",
+      badge: "Video Pitch",
+      icon: Play,
+      perform: () => {
+        playClickSound();
+        setIsOpen(false);
+        openPitchModal();
       },
     });
 

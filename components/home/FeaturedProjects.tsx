@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
+import { NexaRAGRetrievalSandbox } from "@/components/projects/NexaRAGRetrievalSandbox";
 
 export const FeaturedProjects: React.FC = () => {
   return (
@@ -47,6 +48,11 @@ export const FeaturedProjects: React.FC = () => {
           limit={4}
           featuredIds={["nexarag", "sentinel-ai", "aegis-framework", "llmfirewall-core"]}
         />
+
+        {/* Interactive Dual-Engine RAG Retrieval Simulator (NexaRAG) */}
+        <div className="mt-14">
+          <NexaRAGRetrievalSandbox />
+        </div>
 
         {/* View All Projects Directory CTA */}
         <div className="mt-12 text-center">

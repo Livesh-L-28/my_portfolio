@@ -208,6 +208,12 @@ export function openRecruiterModal(): void {
   }
 }
 
+export function openPitchModal(): void {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("open-pitch-modal"));
+  }
+}
+
 export async function copyRecruiterBrief(): Promise<boolean> {
   if (typeof navigator === "undefined" || !navigator.clipboard) return false;
   try {
