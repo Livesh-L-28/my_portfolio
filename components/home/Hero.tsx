@@ -16,6 +16,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { PROFILE_LINKS } from "@/lib/links";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { CandidateExecutiveCard } from "@/components/home/CandidateExecutiveCard";
+import { Hero3DVisualizer } from "@/components/3d/Hero3DVisualizer";
 import { openResumeModal, openRecruiterModal } from "@/lib/recruiter";
 import { playClickSound } from "@/lib/sound";
 
@@ -159,6 +160,22 @@ export const Hero: React.FC = () => {
         {/* Candidate Executive Recruiter Brief Card */}
         <div className="mt-10">
           <CandidateExecutiveCard />
+        </div>
+
+        {/* Interactive 3D Spatial Systems Studio (Hardware WebGL Accelerated) */}
+        <div className="mt-12">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 px-1">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-cyan-500 animate-pulse" />
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                Spatial Systems 3D Studio &amp; Architecture Manifold
+              </h3>
+            </div>
+            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              Interactive WebGL2 Physics · Drag to Orbit 360°
+            </span>
+          </div>
+          <Hero3DVisualizer />
         </div>
 
         {/* 4 High-Craft Bento Stat Tiles with Spotlight Interaction */}

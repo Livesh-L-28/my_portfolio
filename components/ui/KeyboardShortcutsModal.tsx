@@ -74,6 +74,9 @@ export const KeyboardShortcutsModal: React.FC = () => {
         } else if (next === "o") {
           playClickSound();
           router.push("/#packages");
+        } else if (next === "y") {
+          playClickSound();
+          router.push("/#odyssey");
         } else if (next === "a") {
           playClickSound();
           router.push("/#architecture");
@@ -157,6 +160,13 @@ export const KeyboardShortcutsModal: React.FC = () => {
                     <div className="flex items-center gap-1">
                       <span className="keycap text-[9px]">G</span>
                       <span className="keycap text-[9px]">O</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                    <span>Odyssey 3D</span>
+                    <div className="flex items-center gap-1">
+                      <span className="keycap text-[9px]">G</span>
+                      <span className="keycap text-[9px]">Y</span>
                     </div>
                   </div>
                   <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">

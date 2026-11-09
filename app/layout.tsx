@@ -10,6 +10,7 @@ import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 import { ResumeModal } from "@/components/modals/ResumeModal";
 import { RecruiterQuickViewModal } from "@/components/modals/RecruiterQuickViewModal";
 import { FloatingHireDock } from "@/components/ui/FloatingHireDock";
+import { PortfolioScene } from "@/components/scene/PortfolioScene";
 
 import { getSiteUrl } from "@/lib/seo";
 
@@ -261,6 +262,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-[#f8fafc] dark:bg-[#06070b] text-slate-900 dark:text-slate-100 transition-colors duration-300 relative selection:bg-indigo-500/30">
         <ThemeProvider>
+          <PortfolioScene />
           <CommandPalette />
           <KeyboardShortcutsModal />
           <ResumeModal />

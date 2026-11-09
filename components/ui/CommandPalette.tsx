@@ -20,11 +20,13 @@ import {
   VolumeX,
   Package,
   Zap,
+  Briefcase,
 } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { PROFILE_LINKS } from "@/lib/links";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { useSoundEnabled, toggleSound, playClickSound, playThemeSwitchSound } from "@/lib/sound";
+import { openRecruiterModal, openResumeModal } from "@/lib/recruiter";
 
 interface CommandItem {
   id: string;
@@ -267,9 +269,10 @@ export const CommandPalette: React.FC = () => {
     // Navigation
     const navItems = [
       { title: "Home / Overview", href: "/" },
-      { title: "Published PyPI Showcase", href: "/#opensource" },
-      { title: "All 10 AI Projects", href: "/projects" },
-      { title: "Live Security & RAG Playground", href: "/#playground" },
+      { title: "AI Engineering Odyssey (7-Stage 3D Journey)", href: "/#odyssey" },
+      { title: "Published PyPI Showcase", href: "/#packages" },
+      { title: "All 12 AI Projects Directory", href: "/projects" },
+      { title: "Live Security & RAG Playground", href: "/#security" },
       { title: "Professional Experience", href: "/experience" },
       { title: "Engineering Stack & Skills", href: "/skills" },
       { title: "About Background & Education", href: "/about" },
@@ -291,6 +294,34 @@ export const CommandPalette: React.FC = () => {
     });
 
     // Quick Actions
+    list.push({
+      id: "action-recruiter-modal",
+      title: "For Recruiters: 30-Second Fast-Track Dossier",
+      subtitle: "Target roles, availability, 4-quadrant competency match & ATS brief",
+      category: "Actions",
+      badge: "Recruiter Hub",
+      icon: Briefcase,
+      perform: () => {
+        playClickSound();
+        setIsOpen(false);
+        openRecruiterModal();
+      },
+    });
+
+    list.push({
+      id: "action-resume-modal",
+      title: "Preview Official Resume (In-Browser PDF & ATS)",
+      subtitle: "High-contrast PDF viewer and 1-click ATS plain text copier",
+      category: "Actions",
+      badge: "Resume",
+      icon: FileDown,
+      perform: () => {
+        playClickSound();
+        setIsOpen(false);
+        openResumeModal();
+      },
+    });
+
     list.push({
       id: "action-sandbox-test",
       title: "Test LLMFirewall Live in Sandbox",

@@ -13,6 +13,7 @@ import { openRecruiterModal, openResumeModal } from "@/lib/recruiter";
 const NAV_LINKS = [
   { label: "Projects", href: "/#projects", id: "projects" },
   { label: "Packages", href: "/#packages", id: "packages" },
+  { label: "Odyssey", href: "/#odyssey", id: "odyssey" },
   { label: "Experience", href: "/#experience", id: "experience" },
   { label: "Skills", href: "/#skills", id: "skills" },
   { label: "About", href: "/#about", id: "about" },
@@ -27,7 +28,7 @@ export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    const sections = ["projects", "packages", "experience", "skills", "about", "contact"];
+    const sections = ["projects", "packages", "odyssey", "experience", "skills", "about", "contact"];
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 

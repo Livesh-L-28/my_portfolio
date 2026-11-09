@@ -3,6 +3,7 @@ import { BrandCredibilityStrip } from "@/components/home/BrandCredibilityStrip";
 import { PublishedPackagesCredibilityStrip } from "@/components/home/PublishedPackagesCredibilityStrip";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { PublishedPackagesSection } from "@/components/home/PublishedPackagesSection";
+import { AIEngineeringOdyssey } from "@/components/home/AIEngineeringOdyssey";
 import { ArchitectureSection } from "@/components/home/ArchitectureSection";
 import { SecurityPlayground } from "@/components/home/SecurityPlayground";
 import { CapabilityMap } from "@/components/home/CapabilityMap";
@@ -58,7 +59,10 @@ export default function HomePage() {
         <PublishedPackagesSection />
       </SectionWithGutters>
 
-      {/* 6. Deep Engineering Architecture, Security Playground & Capabilities */}
+      {/* 6. AI Engineering Odyssey: 7-Stage Scroll-Driven Computational Journey */}
+      <AIEngineeringOdyssey />
+
+      {/* 7. Deep Engineering Architecture, Security Playground & Capabilities */}
       <ArchitectureSection />
       <SecurityPlayground />
       <CapabilityMap />
