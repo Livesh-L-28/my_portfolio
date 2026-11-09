@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState } from "react";
@@ -16,7 +17,7 @@ const PACKAGES: QuickPackage[] = [
   {
     name: "LLMFirewall Core",
     dist: "llmfirewall-core",
-    version: "v1.1.0",
+    version: "v1.4.0",
     install: "pip install llmfirewall-core",
     pypiUrl: "https://pypi.org/project/llmfirewall-core/",
   },
@@ -37,7 +38,7 @@ const PACKAGES: QuickPackage[] = [
   {
     name: "LogicFalcon",
     dist: "logicfalcon",
-    version: "v0.1.2",
+    version: "v0.1.5",
     install: "pip install logicfalcon",
     pypiUrl: "https://pypi.org/project/logicfalcon/",
   },
@@ -102,6 +103,12 @@ export const PublishedPackagesCredibilityStrip: React.FC = () => {
                     <span className="text-[10px] font-normal text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-1.5 py-0.2 rounded border border-indigo-200 dark:border-indigo-800">
                       {pkg.version}
                     </span>
+                    <img
+                      src={`https://img.shields.io/pypi/dm/${pkg.dist}.svg?color=10b981&label=&style=flat-square`}
+                      alt={`${pkg.dist} monthly downloads`}
+                      className="h-3.5 rounded hidden sm:inline opacity-90 select-none"
+                      loading="lazy"
+                    />
                   </a>
 
                   <span className="text-slate-300 dark:text-slate-700">|</span>

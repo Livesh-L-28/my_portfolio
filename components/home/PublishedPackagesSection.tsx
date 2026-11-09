@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { GithubIcon, PythonIcon } from "@/components/ui/Icons";
 import { CodeBlock } from "@/components/ui/CodeBlock";
+import { PyPIRegistryTelemetryHub } from "./PyPIRegistryTelemetryHub";
 
 export const PublishedPackagesSection: React.FC = () => {
   // Tab states for interactive technical visualizations
@@ -67,7 +68,10 @@ export const PublishedPackagesSection: React.FC = () => {
           </a>
         </div>
 
-        {/* The Three Distinct Published Package Products */}
+        {/* Live PyPI Package Registry Telemetry Hub */}
+        <PyPIRegistryTelemetryHub />
+
+        {/* The Published Package Products */}
         <div className="space-y-16">
           {/* ========================================================================= */}
           {/* PACKAGE 1: LLMFirewall Core (llmfirewall-core) */}
@@ -83,7 +87,7 @@ export const PublishedPackagesSection: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800/80 px-2.5 py-1 text-xs font-mono font-bold text-indigo-800 dark:text-indigo-300">
                     <CheckCircle2 className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
-                    <span>llmfirewall-core v1.1.0</span>
+                    <span>llmfirewall-core v1.4.0</span>
                   </span>
                   <span className="rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-1 text-[11px] font-mono text-slate-700 dark:text-slate-300 font-semibold">
                     Python &gt;=3.9 (3.9 - 3.12)
@@ -101,21 +105,57 @@ export const PublishedPackagesSection: React.FC = () => {
 
                 {/* Live PyPI Shields Telemetry Badges */}
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                  <img
-                    src="https://img.shields.io/pypi/v/llmfirewall-core.svg?label=PyPI&color=8b5cf6&style=flat-square"
-                    alt="PyPI Version: llmfirewall-core"
-                    className="h-5 rounded"
-                    loading="lazy"
-                  />
-                  <img
-                    src="https://img.shields.io/pypi/dm/llmfirewall-core.svg?color=10b981&style=flat-square"
-                    alt="PyPI Monthly Downloads"
-                    className="h-5 rounded"
-                    loading="lazy"
-                  />
+                  <a
+                    href="https://pypi.org/project/llmfirewall-core/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    title="View llmfirewall-core on PyPI"
+                  >
+                    <img
+                      src="https://img.shields.io/pypi/v/llmfirewall-core.svg?label=PyPI&color=8b5cf6&style=flat-square"
+                      alt="PyPI Version: llmfirewall-core"
+                      className="h-5 rounded"
+                      loading="lazy"
+                    />
+                  </a>
+                  <a
+                    href="https://pypistats.org/packages/llmfirewall-core"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    title="View monthly download analytics"
+                  >
+                    <img
+                      src="https://img.shields.io/pypi/dm/llmfirewall-core.svg?color=10b981&label=downloads/month&style=flat-square"
+                      alt="PyPI Monthly Downloads"
+                      className="h-5 rounded"
+                      loading="lazy"
+                    />
+                  </a>
+                  <a
+                    href="https://pepy.tech/project/llmfirewall-core"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    title="View total ecosystem downloads on PePy"
+                  >
+                    <img
+                      src="https://img.shields.io/pepy/dt/llmfirewall-core.svg?color=6366f1&label=total%20downloads&style=flat-square"
+                      alt="Total PyPI Downloads"
+                      className="h-5 rounded"
+                      loading="lazy"
+                    />
+                  </a>
                   <img
                     src="https://img.shields.io/pypi/pyversions/llmfirewall-core.svg?style=flat-square&color=38bdf8"
                     alt="Supported Python Versions"
+                    className="h-5 rounded"
+                    loading="lazy"
+                  />
+                  <img
+                    src="https://img.shields.io/pypi/l/llmfirewall-core.svg?style=flat-square&color=64748b"
+                    alt="License"
                     className="h-5 rounded"
                     loading="lazy"
                   />
@@ -409,21 +449,57 @@ app.add_middleware(
 
                 {/* Live PyPI Shields Telemetry Badges */}
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                  <img
-                    src="https://img.shields.io/pypi/v/aireliability.svg?label=PyPI&color=10b981&style=flat-square"
-                    alt="PyPI Version: aireliability"
-                    className="h-5 rounded"
-                    loading="lazy"
-                  />
-                  <img
-                    src="https://img.shields.io/pypi/dm/aireliability.svg?color=10b981&style=flat-square"
-                    alt="PyPI Monthly Downloads"
-                    className="h-5 rounded"
-                    loading="lazy"
-                  />
+                  <a
+                    href="https://pypi.org/project/aireliability/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    title="View aireliability on PyPI"
+                  >
+                    <img
+                      src="https://img.shields.io/pypi/v/aireliability.svg?label=PyPI&color=10b981&style=flat-square"
+                      alt="PyPI Version: aireliability"
+                      className="h-5 rounded"
+                      loading="lazy"
+                    />
+                  </a>
+                  <a
+                    href="https://pypistats.org/packages/aireliability"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    title="View monthly download analytics"
+                  >
+                    <img
+                      src="https://img.shields.io/pypi/dm/aireliability.svg?color=10b981&label=downloads/month&style=flat-square"
+                      alt="PyPI Monthly Downloads"
+                      className="h-5 rounded"
+                      loading="lazy"
+                    />
+                  </a>
+                  <a
+                    href="https://pepy.tech/project/aireliability"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    title="View total ecosystem downloads on PePy"
+                  >
+                    <img
+                      src="https://img.shields.io/pepy/dt/aireliability.svg?color=6366f1&label=total%20downloads&style=flat-square"
+                      alt="Total PyPI Downloads"
+                      className="h-5 rounded"
+                      loading="lazy"
+                    />
+                  </a>
                   <img
                     src="https://img.shields.io/pypi/pyversions/aireliability.svg?style=flat-square&color=38bdf8"
                     alt="Supported Python Versions"
+                    className="h-5 rounded"
+                    loading="lazy"
+                  />
+                  <img
+                    src="https://img.shields.io/pypi/l/aireliability.svg?style=flat-square&color=64748b"
+                    alt="License: Apache-2.0"
                     className="h-5 rounded"
                     loading="lazy"
                   />
@@ -679,12 +755,48 @@ assert result.is_reliable, f"Reliability breach: {result.violations}"`}</code>
 
                 {/* Live PyPI Shields Telemetry Badges */}
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                  <img
-                    src="https://img.shields.io/pypi/v/aegis-resilience.svg?label=PyPI&color=6366f1&style=flat-square"
-                    alt="PyPI Version: aegis-resilience"
-                    className="h-5 rounded"
-                    loading="lazy"
-                  />
+                  <a
+                    href="https://pypi.org/project/aegis-resilience/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    title="View aegis-resilience on PyPI"
+                  >
+                    <img
+                      src="https://img.shields.io/pypi/v/aegis-resilience.svg?label=PyPI&color=6366f1&style=flat-square"
+                      alt="PyPI Version: aegis-resilience"
+                      className="h-5 rounded"
+                      loading="lazy"
+                    />
+                  </a>
+                  <a
+                    href="https://pypistats.org/packages/aegis-resilience"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    title="View monthly download analytics"
+                  >
+                    <img
+                      src="https://img.shields.io/pypi/dm/aegis-resilience.svg?color=10b981&label=downloads/month&style=flat-square"
+                      alt="PyPI Monthly Downloads"
+                      className="h-5 rounded"
+                      loading="lazy"
+                    />
+                  </a>
+                  <a
+                    href="https://pepy.tech/project/aegis-resilience"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    title="View total ecosystem downloads on PePy"
+                  >
+                    <img
+                      src="https://img.shields.io/pepy/dt/aegis-resilience.svg?color=6366f1&label=total%20downloads&style=flat-square"
+                      alt="Total PyPI Downloads"
+                      className="h-5 rounded"
+                      loading="lazy"
+                    />
+                  </a>
                   <img
                     src="https://img.shields.io/pypi/pyversions/aegis-resilience.svg?style=flat-square&color=38bdf8"
                     alt="Supported Python Versions"
@@ -939,7 +1051,7 @@ print(f"Status: {assessment.status} (Autonomy Level: {aegis.config.autonomy.leve
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-lg bg-teal-50 dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800/80 px-2.5 py-1 text-xs font-mono font-bold text-teal-800 dark:text-teal-300">
                     <CheckCircle2 className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-                    <span>logicfalcon v0.1.2</span>
+                    <span>logicfalcon v0.1.5</span>
                   </span>
                   <span className="rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-1 text-[11px] font-mono text-slate-700 dark:text-slate-300 font-semibold">
                     Python &gt;=3.10
@@ -957,21 +1069,57 @@ print(f"Status: {assessment.status} (Autonomy Level: {aegis.config.autonomy.leve
 
                 {/* Live PyPI Shields Telemetry Badges */}
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                  <img
-                    src="https://img.shields.io/pypi/v/logicfalcon.svg?label=PyPI&color=8b5cf6&style=flat-square"
-                    alt="PyPI Version: logicfalcon"
-                    className="h-5 rounded"
-                    loading="lazy"
-                  />
-                  <img
-                    src="https://img.shields.io/pypi/dm/logicfalcon.svg?color=10b981&style=flat-square"
-                    alt="PyPI Monthly Downloads"
-                    className="h-5 rounded"
-                    loading="lazy"
-                  />
+                  <a
+                    href="https://pypi.org/project/logicfalcon/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    title="View logicfalcon on PyPI"
+                  >
+                    <img
+                      src="https://img.shields.io/pypi/v/logicfalcon.svg?label=PyPI&color=8b5cf6&style=flat-square"
+                      alt="PyPI Version: logicfalcon"
+                      className="h-5 rounded"
+                      loading="lazy"
+                    />
+                  </a>
+                  <a
+                    href="https://pypistats.org/packages/logicfalcon"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    title="View monthly download analytics"
+                  >
+                    <img
+                      src="https://img.shields.io/pypi/dm/logicfalcon.svg?color=10b981&label=downloads/month&style=flat-square"
+                      alt="PyPI Monthly Downloads"
+                      className="h-5 rounded"
+                      loading="lazy"
+                    />
+                  </a>
+                  <a
+                    href="https://pepy.tech/project/logicfalcon"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-80 transition-opacity"
+                    title="View total ecosystem downloads on PePy"
+                  >
+                    <img
+                      src="https://img.shields.io/pepy/dt/logicfalcon.svg?color=6366f1&label=total%20downloads&style=flat-square"
+                      alt="Total PyPI Downloads"
+                      className="h-5 rounded"
+                      loading="lazy"
+                    />
+                  </a>
                   <img
                     src="https://img.shields.io/pypi/pyversions/logicfalcon.svg?style=flat-square&color=38bdf8"
                     alt="Supported Python Versions"
+                    className="h-5 rounded"
+                    loading="lazy"
+                  />
+                  <img
+                    src="https://img.shields.io/pypi/l/logicfalcon.svg?style=flat-square&color=64748b"
+                    alt="License: Apache-2.0"
                     className="h-5 rounded"
                     loading="lazy"
                   />

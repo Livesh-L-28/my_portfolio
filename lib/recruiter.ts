@@ -176,10 +176,10 @@ WORK EXPERIENCE
 ============================================================
 PUBLISHED OPEN SOURCE PACKAGES (PyPI)
 ============================================================
-• llmfirewall-core (v1.1.0): Zero-network in-process prompt injection defense & PII masking firewall (~0.02ms latency).
+• llmfirewall-core (v1.4.0): Zero-network in-process prompt injection defense & PII masking firewall (~0.02ms latency).
 • aireliability (v1.4.0): Deterministic agent reliability testing framework and CLI for AI execution graphs.
 • aegis-resilience (v0.1.0): Autonomous telemetry isolation and resilient incident root-cause remediation framework.
-• logicfalcon (v0.1.2): Dynamic agent workflow orchestration and logical branching engine.
+• logicfalcon (v0.1.5): Dynamic agent workflow orchestration and logical branching engine.
 
 ============================================================
 FLAGSHIP PROJECTS

@@ -305,7 +305,8 @@ export const ODYSSEY_CHAPTERS: OdysseyChapter[] = [
         subpoints: [
           "pip install aireliability (v1.4.0)",
           "pip install aegis-resilience (v0.1.0, import aegis)",
-          "pip install llmfirewall-core (v1.1.0)",
+          "pip install llmfirewall-core (v1.4.0)",
+          "pip install logicfalcon (v0.1.5)",
         ],
       },
     ],
