@@ -76,7 +76,7 @@ export const CapabilityMap: React.FC<CapabilityMapProps> = ({
         {showHeader && (
           <div className="mb-12 max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1 text-xs font-mono text-emerald-800 dark:text-emerald-300 mb-3 shadow-xs font-semibold">
-              <span>03</span>
+              <span>05</span>
               <span className="text-emerald-400 dark:text-emerald-600">{"//"}</span>
               <span>Technical Stack &amp; Capabilities</span>
             </div>

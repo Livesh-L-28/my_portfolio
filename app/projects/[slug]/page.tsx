@@ -12,6 +12,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ShieldAlert,
+  ShieldCheck,
   Target,
   CheckCircle2,
   Workflow,
@@ -28,6 +29,8 @@ import { VenipunctureTechnicalDeepDive } from "@/components/projects/Venipunctur
 import { VenipunctureTechStack } from "@/components/projects/VenipunctureTechStack";
 import { VenipunctureResources } from "@/components/projects/VenipunctureResources";
 import { CaseStudyTOC } from "@/components/projects/CaseStudyTOC";
+import { NexaRAGRetrievalSandbox } from "@/components/projects/NexaRAGRetrievalSandbox";
+import { SecurityPlayground } from "@/components/home/SecurityPlayground";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -181,6 +184,26 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
 
           {/* Action Links Bar */}
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            {project.slug === "nexarag" && (
+              <a
+                href="#sandbox"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md hover:from-cyan-500 hover:to-indigo-500 transition-all cursor-pointer"
+              >
+                <Cpu className="h-3.5 w-3.5" />
+                <span>Try Retrieval Simulator</span>
+              </a>
+            )}
+
+            {project.slug === "sentinel-ai" && (
+              <a
+                href="#security-sandbox"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-violet-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md hover:from-red-500 hover:to-violet-500 transition-all cursor-pointer"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>Launch Security Playground</span>
+              </a>
+            )}
+
             {isVenipuncture && (
               <a
                 href="#demos-gallery"
@@ -327,6 +350,20 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
               architecture={project.architectureDiagram}
               title={`${project.title} — System Architecture`}
             />
+          </section>
+        )}
+
+        {/* NexaRAG Interactive Dual-Engine Retrieval Simulator */}
+        {project.slug === "nexarag" && (
+          <section id="sandbox" className="mb-14 scroll-mt-24">
+            <NexaRAGRetrievalSandbox />
+          </section>
+        )}
+
+        {/* SENTINEL AI Interactive Security Guardrail Playground */}
+        {project.slug === "sentinel-ai" && (
+          <section id="security-sandbox" className="mb-14 scroll-mt-24">
+            <SecurityPlayground />
           </section>
         )}
 

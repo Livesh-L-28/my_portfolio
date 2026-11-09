@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import {
-  FileDown,
   Briefcase,
   Copy,
   Check,
@@ -11,11 +10,10 @@ import {
   MapPin,
   Layers,
   ArrowRight,
-  Play,
 } from "lucide-react";
 import { ProfileAvatar } from "@/components/ui/ProfileAvatar";
 import { PROFILE_LINKS } from "@/lib/links";
-import { openResumeModal, openRecruiterModal, openPitchModal, ATS_PLAIN_TEXT_RESUME } from "@/lib/recruiter";
+import { openRecruiterModal, ATS_PLAIN_TEXT_RESUME } from "@/lib/recruiter";
 import { playSuccessChord } from "@/lib/sound";
 
 export const CandidateExecutiveCard: React.FC = () => {
@@ -38,16 +36,6 @@ export const CandidateExecutiveCard: React.FC = () => {
   const handleOpenRecruiter = (e: React.MouseEvent) => {
     e.preventDefault();
     openRecruiterModal();
-  };
-
-  const handleOpenResume = (e: React.MouseEvent) => {
-    e.preventDefault();
-    openResumeModal();
-  };
-
-  const handleOpenPitch = (e: React.MouseEvent) => {
-    e.preventDefault();
-    openPitchModal();
   };
 
   return (
@@ -148,32 +136,11 @@ export const CandidateExecutiveCard: React.FC = () => {
             className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 transition-all cursor-pointer active:scale-95"
           >
             <Briefcase className="h-3.5 w-3.5 text-indigo-200" />
-            <span>For Recruiters (Fast-Track)</span>
+            <span>Fast-Track Candidate Dossier</span>
             <ArrowRight className="h-3.5 w-3.5 text-indigo-200 group-hover:translate-x-0.5 transition-transform" />
           </button>
 
-          {/* Button 2: In-Browser Resume */}
-          <button
-            type="button"
-            onClick={handleOpenResume}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 hover:border-indigo-400 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-300 transition-all cursor-pointer shadow-xs active:scale-95"
-          >
-            <FileDown className="h-3.5 w-3.5 text-indigo-500" />
-            <span>View Resume (PDF)</span>
-          </button>
-
-          {/* Button 3: 60s Video Pitch */}
-          <button
-            type="button"
-            onClick={handleOpenPitch}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/80 dark:bg-indigo-950/60 px-3.5 py-2.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 transition-all cursor-pointer shadow-xs active:scale-95"
-            title="Watch 60-Second Video Intro & Pitch"
-          >
-            <Play className="h-3.5 w-3.5 fill-indigo-600 dark:fill-indigo-400 text-indigo-600 dark:text-indigo-400" />
-            <span>60s Pitch</span>
-          </button>
-
-          {/* Button 3: 1-Click Copy ATS Brief */}
+          {/* Button 2: 1-Click Copy ATS Brief */}
           <button
             type="button"
             onClick={handleCopyATS}
@@ -188,7 +155,7 @@ export const CandidateExecutiveCard: React.FC = () => {
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5 text-slate-500" />
-                <span>Copy ATS Pack</span>
+                <span>Copy 1-Click ATS Pack</span>
               </>
             )}
           </button>

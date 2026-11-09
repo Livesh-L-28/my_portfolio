@@ -44,7 +44,7 @@ export const PublishedPackagesSection: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-16">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 text-xs font-mono text-indigo-800 dark:text-indigo-300 mb-3 shadow-xs font-semibold">
-              <span>02</span>
+              <span>04</span>
               <span className="text-indigo-400 dark:text-indigo-600">{"//"}</span>
               <span>Published Python Distributions · 4 Verified PyPI Packages</span>
             </div>

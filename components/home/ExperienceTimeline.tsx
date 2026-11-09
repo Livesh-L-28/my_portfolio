@@ -31,7 +31,7 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
         {showHeader && (
           <div className="mb-12 max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 text-xs font-mono text-amber-800 dark:text-amber-300 mb-3 shadow-xs font-semibold">
-              <span>04</span>
+              <span>02</span>
               <span className="text-amber-500 dark:text-amber-600">{"//"}</span>
               <span>Industry Internships &amp; History</span>
             </div>

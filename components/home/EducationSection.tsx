@@ -26,7 +26,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({
           <div className="inline-flex items-center gap-2 rounded-full border border-violet-200 dark:border-violet-900/60 bg-violet-50 dark:bg-violet-950/60 px-3 py-1 text-xs font-mono text-violet-800 dark:text-violet-300 mb-3 shadow-xs font-semibold">
             {!standalone ? (
               <>
-                <span>05</span>
+                <span>03</span>
                 <span className="text-violet-400 dark:text-violet-600">{"//"}</span>
                 <span>Academics &amp; Verified Certifications</span>
               </>

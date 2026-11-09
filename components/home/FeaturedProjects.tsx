@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
-import { NexaRAGRetrievalSandbox } from "@/components/projects/NexaRAGRetrievalSandbox";
 
 export const FeaturedProjects: React.FC = () => {
   return (
@@ -49,9 +48,27 @@ export const FeaturedProjects: React.FC = () => {
           featuredIds={["nexarag", "sentinel-ai", "aegis-framework", "llmfirewall-core"]}
         />
 
-        {/* Interactive Dual-Engine RAG Retrieval Simulator (NexaRAG) */}
-        <div className="mt-14">
-          <NexaRAGRetrievalSandbox />
+        {/* Deep-Dive Interactive Lab Preview Banner */}
+        <div className="mt-12 rounded-2xl border border-indigo-200/90 dark:border-slate-800 bg-gradient-to-r from-indigo-50/70 via-white to-cyan-50/70 dark:from-slate-900/90 dark:via-slate-900/70 dark:to-slate-900/90 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-indigo-700 dark:text-indigo-400">
+              <span className="h-2 w-2 rounded-full bg-indigo-500 animate-pulse" />
+              <span>Interactive Architecture Simulator</span>
+            </div>
+            <h4 className="text-base font-bold text-slate-900 dark:text-white font-sans">
+              Test NexaRAG&rsquo;s Dual-Engine RRF Retrieval in Real-Time
+            </h4>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl font-medium">
+              Compare Dense Vector Search (pgvector) against Sparse BM25 and evaluate how Reciprocal Rank Fusion eliminates enterprise config hallucinations.
+            </p>
+          </div>
+          <Link
+            href="/projects/nexarag#sandbox"
+            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 text-xs font-mono font-bold text-white shadow-md shadow-indigo-500/20 transition-all hover:translate-x-0.5 shrink-0 self-start sm:self-auto"
+          >
+            <span>Launch Retrieval Simulator</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
         {/* View All Projects Directory CTA */}

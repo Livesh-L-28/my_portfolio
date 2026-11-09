@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   FileDown,
   ArrowDown,
@@ -22,6 +22,7 @@ import { openResumeModal, openRecruiterModal, openPitchModal } from "@/lib/recru
 import { playClickSound } from "@/lib/sound";
 
 export const Hero: React.FC = () => {
+  const [show3DStudio, setShow3DStudio] = useState<boolean>(false);
   return (
     <section id="hero" className="relative pt-8 pb-16 sm:pt-14 sm:pb-24 border-b border-slate-200/80 dark:border-slate-800/80 overflow-hidden">
       {/* Dynamic Multi-layer Aurora Atmosphere */}
@@ -177,20 +178,57 @@ export const Hero: React.FC = () => {
           <CandidateExecutiveCard />
         </div>
 
-        {/* Interactive 3D Spatial Systems Studio (Hardware WebGL Accelerated) */}
-        <div className="mt-12">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 px-1">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-cyan-500 animate-pulse" />
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
-                Spatial Systems 3D Studio &amp; Architecture Manifold
-              </h3>
+        {/* On-Demand Interactive 3D Spatial Systems Studio (Hardware WebGL2) */}
+        <div className="mt-8">
+          {!show3DStudio ? (
+            <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+              <div className="flex items-center gap-3">
+                <div className="h-9 w-9 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0">
+                  <span className="h-2 w-2 rounded-full bg-cyan-500 animate-pulse" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                    3D Spatial Architecture Studio (WebGL2)
+                  </h4>
+                  <p className="text-xs font-sans text-slate-600 dark:text-slate-400">
+                    Interactive 360° physics engine &amp; transformer geometry visualization
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  playClickSound();
+                  setShow3DStudio(true);
+                }}
+                className="inline-flex items-center gap-2 rounded-xl border border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/60 px-4 py-2 text-xs font-mono font-bold text-cyan-800 dark:text-cyan-300 hover:bg-cyan-100 dark:hover:bg-cyan-900/60 transition-all cursor-pointer self-start sm:self-auto shrink-0 shadow-2xs active:scale-95"
+              >
+                <span>✦ Launch 3D Studio</span>
+              </button>
             </div>
-            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-              Interactive WebGL2 Physics · Drag to Orbit 360°
-            </span>
-          </div>
-          <Hero3DVisualizer />
+          ) : (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between px-1">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-cyan-500 animate-pulse" />
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                    Spatial Systems 3D Studio · Drag to Orbit 360°
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playClickSound();
+                    setShow3DStudio(false);
+                  }}
+                  className="text-xs font-mono text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline cursor-pointer"
+                >
+                  Collapse 3D Studio
+                </button>
+              </div>
+              <Hero3DVisualizer />
+            </div>
+          )}
         </div>
 
         {/* 4 High-Craft Bento Stat Tiles with Spotlight Interaction */}

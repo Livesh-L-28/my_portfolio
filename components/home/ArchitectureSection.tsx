@@ -17,7 +17,7 @@ export const ArchitectureSection: React.FC = () => {
           {/* Left Column: Context & Principles */}
           <div className="lg:col-span-5 space-y-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 dark:border-sky-900/60 bg-sky-50 dark:bg-sky-950/60 px-3 py-1 text-xs font-mono text-sky-800 dark:text-sky-300 shadow-xs font-semibold">
-              <span>02</span>
+              <span>07</span>
               <span className="text-sky-400 dark:text-sky-600">{"//"}</span>
               <span>Full-Stack AI Architecture</span>
             </div>

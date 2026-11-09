@@ -67,7 +67,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 text-xs font-mono text-indigo-800 dark:text-indigo-300 shadow-xs font-semibold">
               {!standalone ? (
                 <>
-                  <span>00</span>
+                  <span>06</span>
                   <span className="text-indigo-400 dark:text-indigo-600">{"//"}</span>
                   <span>Engineering Philosophy</span>
                 </>
