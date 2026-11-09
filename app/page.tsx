@@ -1,4 +1,5 @@
 import { Hero } from "@/components/home/Hero";
+import { BrandCredibilityStrip } from "@/components/home/BrandCredibilityStrip";
 import { PublishedPackagesCredibilityStrip } from "@/components/home/PublishedPackagesCredibilityStrip";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { PublishedPackagesSection } from "@/components/home/PublishedPackagesSection";
@@ -30,10 +31,13 @@ export default function HomePage() {
         <Hero />
       </SectionWithGutters>
 
-      {/* 2. Engineering Philosophy & About Section (Section 00) */}
+      {/* 2. Enterprise & Academic Pedigree Strip (Chargebee, XARC, IIT Madras, PyPI) */}
+      <BrandCredibilityStrip />
+
+      {/* 3. Engineering Philosophy & About Section (Section 00) */}
       <AboutPreview />
 
-      {/* 3. Compact credibility strip: Published Python Packages */}
+      {/* 4. Compact credibility strip: Published Python Packages */}
       <PublishedPackagesCredibilityStrip />
 
       {/* 4. Featured Flagship Projects (Section 01) framed by Computer Vision/YOLO (Left) and NexaRAG Hybrid Retrieval (Right) */}

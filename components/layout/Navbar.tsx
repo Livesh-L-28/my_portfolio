@@ -2,12 +2,13 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, FileDown, Mail, Search, Moon, Sun, Volume2, VolumeX } from "lucide-react";
+import { Menu, X, FileDown, Mail, Search, Moon, Sun, Volume2, VolumeX, Briefcase } from "lucide-react";
 import { ProfileAvatar } from "@/components/ui/ProfileAvatar";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { PROFILE_LINKS } from "@/lib/links";
 import { useTheme } from "@/components/theme/ThemeProvider";
-import { useSoundEnabled, toggleSound, playThemeSwitchSound } from "@/lib/sound";
+import { useSoundEnabled, toggleSound, playThemeSwitchSound, playClickSound } from "@/lib/sound";
+import { openRecruiterModal, openResumeModal } from "@/lib/recruiter";
 
 const NAV_LINKS = [
   { label: "Projects", href: "/#projects", id: "projects" },
@@ -235,18 +236,35 @@ export const Navbar: React.FC = () => {
           {/* Divider */}
           <div className="h-4 w-[1px] bg-slate-200 dark:bg-slate-800 mx-0.5 shrink-0" aria-hidden="true" />
 
+          {/* For Recruiters Pill Button */}
+          <button
+            type="button"
+            onClick={() => {
+              playClickSound();
+              openRecruiterModal();
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200/90 dark:border-indigo-800 bg-indigo-50/90 dark:bg-indigo-950/70 px-2.5 py-1.5 text-xs font-sans font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 transition-all shadow-2xs active:scale-[0.97] shrink-0 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            aria-label="For Recruiters: 30-Second Fast-Track Dossier"
+            title="For Recruiters: 30-Second Fast-Track Dossier"
+          >
+            <Briefcase className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" aria-hidden="true" />
+            <span className="whitespace-nowrap font-bold">For Recruiters</span>
+          </button>
+
           {/* Primary High-Contrast Resume CTA Button */}
-          <a
-            href={PROFILE_LINKS.resumePdf}
-            download="Livesh_L_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-950 dark:border-indigo-500 bg-slate-950 dark:bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:hover:bg-indigo-500 transition-all shadow-xs hover:shadow-indigo-500/20 active:scale-[0.97] shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-            aria-label="Download Resume PDF"
+          <button
+            type="button"
+            onClick={() => {
+              playClickSound();
+              openResumeModal();
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-950 dark:border-indigo-500 bg-slate-950 dark:bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:hover:bg-indigo-500 transition-all shadow-xs hover:shadow-indigo-500/20 active:scale-[0.97] shrink-0 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            aria-label="View or Download Resume"
+            title="View Official Resume (In-Browser Preview & ATS)"
           >
             <FileDown className="h-3.5 w-3.5 text-slate-300 dark:text-white shrink-0" aria-hidden="true" />
-            <span className="whitespace-nowrap">Resume</span>
-          </a>
+            <span className="whitespace-nowrap font-bold">Resume</span>
+          </button>
         </div>
 
         {/* Narrower Widths Header Controls (below lg: Brand + Search + Menu Button) */}
@@ -322,18 +340,34 @@ export const Navbar: React.FC = () => {
             })}
 
             {/* Mobile Actions Drawer Footer */}
-            <div className="pt-3 mt-2 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col gap-2.5">
+            <div className="pt-3 mt-2 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col gap-2">
+              {/* For Recruiters Mobile Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  playClickSound();
+                  openRecruiterModal();
+                }}
+                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-700 px-4 py-2.5 text-xs font-sans font-bold text-white shadow-xs active:scale-[0.98] cursor-pointer"
+              >
+                <Briefcase className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>For Recruiters (Fast-Track Dossier)</span>
+              </button>
+
               {/* Primary Resume CTA */}
-              <a
-                href={PROFILE_LINKS.resumePdf}
-                download="Livesh_L_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl bg-slate-950 dark:bg-indigo-600 border border-slate-950 dark:border-indigo-500 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors shadow-xs active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  playClickSound();
+                  openResumeModal();
+                }}
+                className="flex items-center justify-center gap-2 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-800 dark:border-slate-700 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 transition-colors shadow-xs active:scale-[0.98] cursor-pointer"
               >
                 <FileDown className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Download Resume (PDF)</span>
-              </a>
+                <span>View Resume &amp; ATS Pack</span>
+              </button>
 
               {/* Utility Controls inside Drawer: Sound, Theme, Socials */}
               <div className="flex items-center justify-between pt-1">

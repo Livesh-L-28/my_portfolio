@@ -7,6 +7,9 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { KeyboardShortcutsModal } from "@/components/ui/KeyboardShortcutsModal";
 import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
+import { ResumeModal } from "@/components/modals/ResumeModal";
+import { RecruiterQuickViewModal } from "@/components/modals/RecruiterQuickViewModal";
+import { FloatingHireDock } from "@/components/ui/FloatingHireDock";
 
 import { getSiteUrl } from "@/lib/seo";
 
@@ -260,9 +263,12 @@ export default function RootLayout({
         <ThemeProvider>
           <CommandPalette />
           <KeyboardShortcutsModal />
+          <ResumeModal />
+          <RecruiterQuickViewModal />
           <Navbar />
           <main className="flex-1 relative z-10">{children}</main>
           <Footer />
+          <FloatingHireDock />
           <ScrollToTopButton />
         </ThemeProvider>
       </body>

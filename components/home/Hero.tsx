@@ -10,10 +10,14 @@ import {
   CheckCircle2,
   GraduationCap,
   Sparkles,
+  Briefcase,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { PROFILE_LINKS } from "@/lib/links";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { CandidateExecutiveCard } from "@/components/home/CandidateExecutiveCard";
+import { openResumeModal, openRecruiterModal } from "@/lib/recruiter";
+import { playClickSound } from "@/lib/sound";
 
 export const Hero: React.FC = () => {
   return (
@@ -81,26 +85,40 @@ export const Hero: React.FC = () => {
 
           {/* Primary Action Buttons */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <a
-              href="#projects"
-              className="group relative inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 dark:from-indigo-600 dark:to-indigo-700 px-6 text-xs font-semibold text-white shadow-md shadow-indigo-950/20 dark:shadow-indigo-600/30 hover:shadow-xl hover:shadow-indigo-500/25 transition-all font-sans cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 overflow-hidden"
+            {/* For Recruiters Fast-Track Button */}
+            <button
+              type="button"
+              onClick={() => {
+                playClickSound();
+                openRecruiterModal();
+              }}
+              className="group relative inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 px-5 text-xs font-bold text-white shadow-md shadow-indigo-500/25 hover:shadow-xl hover:shadow-indigo-500/35 transition-all font-sans cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 overflow-hidden"
             >
-              {/* Light sweep animation */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
-              <span>Explore Projects (12)</span>
-              <ArrowDown className="h-3.5 w-3.5 text-indigo-300 group-hover:translate-y-0.5 transition-transform" />
-            </a>
+              <Briefcase className="h-4 w-4 text-indigo-200" />
+              <span>For Recruiters</span>
+            </button>
 
             <a
-              href={PROFILE_LINKS.resumePdf}
-              download="Livesh_L_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-indigo-300 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-300 transition-all font-sans shadow-xs active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              href="#projects"
+              className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 dark:from-slate-800 dark:to-slate-900 px-5 text-xs font-semibold text-white shadow-sm hover:shadow-md transition-all font-sans cursor-pointer active:scale-[0.98] border border-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
+              <span>Explore Projects (12)</span>
+              <ArrowDown className="h-3.5 w-3.5 text-indigo-300" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => {
+                playClickSound();
+                openResumeModal();
+              }}
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-4 sm:px-5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-indigo-300 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-300 transition-all font-sans shadow-xs active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              title="Preview Official Resume (PDF & ATS)"
             >
               <FileDown className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
-              <span>Download Resume (PDF)</span>
-            </a>
+              <span>Resume (PDF)</span>
+            </button>
 
             <div className="flex items-center gap-1.5">
               <a
@@ -136,6 +154,11 @@ export const Hero: React.FC = () => {
               {PROFILE_LINKS.email}
             </a>
           </div>
+        </div>
+
+        {/* Candidate Executive Recruiter Brief Card */}
+        <div className="mt-10">
+          <CandidateExecutiveCard />
         </div>
 
         {/* 4 High-Craft Bento Stat Tiles with Spotlight Interaction */}
