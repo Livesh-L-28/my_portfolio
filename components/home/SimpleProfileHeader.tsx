@@ -221,3 +221,4 @@ export const SimpleProfileHeader: React.FC = () => {
     </section>
   );
 };
+

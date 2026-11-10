@@ -144,6 +144,7 @@ export function getProject3DType(slug: string): Project3DType {
       return 'fastapicicd';
     case 'stock-price-prediction':
     case 'stock':
+    case 'banksight':
       return 'stock';
     case 'skill-ascend':
     case 'ai-skill-assistance':

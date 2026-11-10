@@ -11,6 +11,7 @@ import {
   FileText,
   CheckCircle2,
   Cpu,
+  Layers,
 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
 import { VideoModal } from "@/components/projects/VideoModal";
@@ -66,7 +67,7 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
       "Real-time computer vision PPE compliance verification",
     ],
     technologies: ["FastAPI", "YOLOv8", "Redis", "Python", "Docker", "PyTorch"],
-    githubUrl: "https://github.com/Livesh-L-28/SENTINEL-AI",
+    githubUrl: "https://github.com/Livesh-L-28/AI_Agent_CV",
     demoVideoUrl: "/videos/leviathan_demo.mp4",
     liveUrl: "https://sentinel-ai-5uz2.onrender.com",
     simulatorUrl: "/projects/sentinel-ai#security-sandbox",
@@ -89,6 +90,39 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
     isVenipuncture: true,
   },
   {
+    id: "banksight",
+    slug: "banksight",
+    title: "BankSight — Banking Intelligence & Churn AI",
+    category: "FinTech & Enterprise ML",
+    badgeMetric: "📊 60–90d Churn Lead · 31 Tests",
+    thumbnail: "/images/projects/banksight.jpg",
+    tagline:
+      "Enterprise customer 360 intelligence, multi-dimensional RFM segmentation, and machine learning churn prediction with SHAP explainability.",
+    keyPoints: [
+      "Preemptive churn defection detection 60–90 days in advance",
+      "Explainable ML with SHAP drivers and automated RM playbooks",
+    ],
+    technologies: ["FastAPI", "PostgreSQL", "scikit-learn", "XGBoost", "SHAP", "Docker"],
+    githubUrl: "https://github.com/Livesh-L-28/banksight",
+  },
+  {
+    id: "leviathan",
+    slug: "leviathan",
+    title: "Leviathan — Sustainability & Audit Platform",
+    category: "Sustainability & NLP",
+    badgeMetric: "🌱 R² = 0.88 · Built at Chargebee",
+    thumbnail: "/images/projects/leviathan.jpg",
+    tagline:
+      "Scikit-learn ensemble and Gemini reasoning to predict product carbon footprints and audit corporate greenwashing against ISO 14021.",
+    keyPoints: [
+      "Trained 0.88 R² ensemble regression model on product attribute datasets",
+      "Automated ISO 14021 greenwashing audit with TF-IDF and Gemini semantic reasoning",
+    ],
+    technologies: ["scikit-learn", "Gemini API", "TF-IDF", "Python", "REST APIs"],
+    githubUrl: "https://github.com/Livesh-L-28/Leviathan",
+    demoVideoUrl: "/videos/leviathan_demo.mp4",
+  },
+  {
     id: "ai-visual-memory",
     slug: "ai-visual-memory",
     title: "AI Visual Memory & Spatial Tracking",
@@ -107,7 +141,17 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
   },
 ];
 
+const CATEGORY_TABS = [
+  { id: "all", label: "All Projects (6)" },
+  { id: "LLM & Hybrid RAG", label: "⚡ Hybrid RAG" },
+  { id: "AI Security & Vision", label: "🛡️ Security & Guardrails" },
+  { id: "Clinical VR & Vision", label: "🥽 Clinical VR" },
+  { id: "FinTech & Enterprise ML", label: "📊 FinTech & ML" },
+  { id: "Sustainability & NLP", label: "🌱 Sustainability (Chargebee)" },
+];
+
 export const SimpleProjectCards: React.FC = () => {
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState<string | undefined>();
   const [currentVideoTitle, setCurrentVideoTitle] = useState<string>("");
@@ -119,6 +163,11 @@ export const SimpleProjectCards: React.FC = () => {
     setVideoModalOpen(true);
   };
 
+  const filteredProjects =
+    selectedCategory === "all"
+      ? FEATURED_SYSTEMS
+      : FEATURED_SYSTEMS.filter((p) => p.category === selectedCategory);
+
   return (
     <section id="projects" className="relative py-16 sm:py-24 border-b border-slate-200/80 dark:border-slate-800/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
@@ -128,19 +177,19 @@ export const SimpleProjectCards: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"
         >
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 text-xs font-mono text-indigo-800 dark:text-indigo-300 mb-3 shadow-xs font-semibold">
               <span>03</span>
               <span className="text-indigo-400 dark:text-indigo-600">{"//"}</span>
-              <span>Flagship AI Systems &amp; Platforms</span>
+              <span>Top GitHub Repositories &amp; Flagship Systems</span>
             </div>
             <h2 className="font-sans text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Featured Projects
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 font-sans leading-relaxed font-medium max-w-xl">
-              Production AI platforms, clinical virtual reality simulations, and computer vision systems backed by live deployments.
+              Curated production systems from <a href="https://github.com/Livesh-L-28" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">@Livesh-L-28</a> covering Hybrid RAG, FinTech churn prediction, clinical VR, and in-process LLM security.
             </p>
           </div>
 
@@ -153,15 +202,43 @@ export const SimpleProjectCards: React.FC = () => {
           </Link>
         </motion.div>
 
+        {/* Category Filter Pills */}
+        <div className="mb-8 flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 mr-1 font-semibold uppercase tracking-wider">
+            <Layers className="h-3.5 w-3.5 text-indigo-500" />
+            <span>Filter:</span>
+          </div>
+          {CATEGORY_TABS.map((tab) => {
+            const isActive = selectedCategory === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  playClickSound();
+                  setSelectedCategory(tab.id);
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono transition-all cursor-pointer ${
+                  isActive
+                    ? "bg-slate-950 text-white dark:bg-white dark:text-slate-950 font-bold shadow-md scale-[1.02]"
+                    : "bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium"
+                }`}
+              >
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* 2-Column Responsive Project Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {FEATURED_SYSTEMS.map((project, index) => (
+          {filteredProjects.map((project, index) => (
             <motion.article
               key={project.id}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.45, delay: index * 0.1, ease: "easeOut" }}
+              transition={{ duration: 0.45, delay: index * 0.08, ease: "easeOut" }}
               className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between group hover:border-slate-300 dark:hover:border-slate-700"
             >
               <div>

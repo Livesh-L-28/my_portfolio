@@ -1681,6 +1681,87 @@ export const PROJECTS: ProjectData[] = [
       ],
     },
   },
+  {
+    id: "banksight",
+    slug: "banksight",
+    title: "BankSight",
+    fullName: "BankSight — Banking Customer Intelligence & Retention Platform",
+    tagline: "Enterprise customer 360 intelligence, multi-dimensional RFM segmentation, and machine learning churn prediction with SHAP explainability.",
+    category: "Machine Learning",
+    categories: ["Machine Learning", "Full Stack", "Developer Infrastructure"],
+    featured: true,
+    technologies: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "scikit-learn",
+      "XGBoost",
+      "SHAP",
+      "Docker",
+      "Power BI",
+      "Alembic",
+    ],
+    keyAchievement: "Preemptive churn detection 60–90 days in advance · 31 automated tests · SHAP explainable ML",
+    stats: [
+      { label: "Forecast Window", value: "60–90 days" },
+      { label: "Automated Tests", value: "31 passed" },
+      { label: "Architecture", value: "FastAPI + Postgres" },
+      { label: "Explainability", value: "SHAP Drivers" },
+    ],
+    summary:
+      "An enterprise-grade customer intelligence and retention platform empowering retail banking teams with predictive churn modeling, explainable drivers, and automated relationship manager workflows.",
+    description:
+      "Modern retail banks lose high-value depositors to aggressive fintech competition. BankSight unifies transactional ledgers, service interactions, and deposit volatility into an auditable closed-loop retention engine. By combining XGBoost churn forecasting with SHAP explainability playbooks, it allows branch managers to detect defection signals 60–90 days in advance and execute personalized interventions.",
+    links: {
+      githubUrl: "https://github.com/Livesh-L-28/banksight",
+    },
+    thumbnail: "/images/projects/banksight.jpg",
+    caseStudy: {
+      problemStatement:
+        "Banks traditionally react to customer attrition only after account closure paperwork is filed or balances are depleted to near-zero. Frontline managers lack explainable contributing drivers and unified customer 360 data.",
+      engineeringGoals: [
+        "Detect customer defection signals 60–90 days in advance of account closure",
+        "Provide frontline relationship managers with transparent SHAP feature attributions and action playbooks",
+        "Maintain sub-1.5s dynamic KPI calculations over partitioned relational ledgers",
+        "Ensure enterprise compliance with full audit logging and closed-loop campaign tracking",
+      ],
+      systemArchitecture:
+        "FastAPI REST API gateway orchestrating transactional feature extraction, calibrated XGBoost churn scoring, SHAP explainability playbooks, and PostgreSQL relational persistence with Alembic migrations.",
+      pipelineSteps: [
+        { step: "01", title: "Transactional Ledger Ingestion", detail: "Extracts deposit cadence, velocity shifts, and branch interaction logs via asynchronous ETL." },
+        { step: "02", title: "Multi-Dimensional RFM Scoring", detail: "Calculates recency, frequency, and monetary metrics with digital engagement weights." },
+        { step: "03", title: "XGBoost Churn Prediction", detail: "Calibrated gradient boosted trees evaluate defection probability across customer segments." },
+        { step: "04", title: "SHAP Explainability & Playbooks", detail: "Generates personalized contributing factors and frontline retention action cards for relationship managers." },
+      ],
+      implementationHighlights: [
+        "Engineered end-to-end FastAPI backend with PostgreSQL relational schema and Alembic migrations.",
+        "Integrated SHAP (SHapley Additive exPlanations) to turn black-box machine learning predictions into transparent frontline drivers.",
+        "Built automated closed-loop campaign intervention workflows with SLA tracking.",
+      ],
+      technicalTradeoffs: [
+        {
+          decision: "Calibrated XGBoost classifier with SHAP attribution over deep neural networks",
+          rationale: "Banking regulatory scrutiny requires high explainability and auditability for automated risk scoring. Tree-based SHAP values allow relationship managers to defend intervention triggers to compliance officers.",
+          alternativeRejected: "Recurrent or multi-layer perceptron neural network.",
+        },
+      ],
+      testingAndEvaluation: {
+        methodology: "Pytest evaluation suite with synthetic banking cohort generation, ROC-AUC benchmarking, and database integrity assertions.",
+        testCount: 31,
+        metrics: [
+          "31 automated tests covering API endpoints, ETL pipelines, and feature transformations",
+          "Sub-1.5s end-to-end latency on customer 360 profile aggregations",
+        ],
+      },
+      securityReliability: [
+        "Strict multi-tenant role-based access control (RBAC) separating branch managers, analysts, and system administrators.",
+        "Audit logging for every customer profile access and retention campaign status change.",
+      ],
+      keyLearnings: [
+        "Frontline user trust in machine learning hinges almost entirely on explainability. Presenting the top 3 contributing factors with an action playbook drives far higher adoption than raw probability scores.",
+      ],
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectData | undefined {
