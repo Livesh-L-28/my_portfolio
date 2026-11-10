@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
 
 interface BrandItem {
@@ -70,7 +71,13 @@ export const BrandCredibilityStrip: React.FC = () => {
       className="relative z-10 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md py-4 transition-colors"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs"
+        >
           {/* Header Title */}
           <div className="flex items-center gap-2.5 shrink-0">
             <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-2xs">
@@ -88,9 +95,13 @@ export const BrandCredibilityStrip: React.FC = () => {
 
           {/* Badges Flow */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-            {BRANDS.map((brand) => (
-              <div
+            {BRANDS.map((brand, idx) => (
+              <motion.div
                 key={brand.id}
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.3 }}
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
                 className="group inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 px-3 py-1.5 shadow-2xs transition-all hover:border-indigo-400 dark:hover:border-indigo-600 hover:shadow-xs"
               >
                 <div className="flex items-center gap-1.5">
@@ -112,10 +123,10 @@ export const BrandCredibilityStrip: React.FC = () => {
                     </span>
                   </>
                 )}
-              </div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

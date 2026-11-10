@@ -13,6 +13,7 @@ import {
   Play,
   ArrowRight,
   Sparkles,
+  ChevronDown,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { PROFILE_LINKS } from "@/lib/links";
@@ -21,7 +22,7 @@ import { playClickSound } from "@/lib/sound";
 
 export const SimpleProfileHeader: React.FC = () => {
   return (
-    <section className="relative pt-8 pb-14 sm:pt-12 sm:pb-20 border-b border-slate-200/80 dark:border-slate-800/80">
+    <section id="profile" className="relative pt-8 pb-14 sm:pt-12 sm:pb-20 border-b border-slate-200/80 dark:border-slate-800/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -194,27 +195,46 @@ export const SimpleProfileHeader: React.FC = () => {
             </div>
           </div>
 
-          {/* Core Tech Stack Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-xs font-mono text-slate-500 font-bold mr-1">Stack:</span>
-            {[
-              "Python",
-              "PyTorch",
-              "pgvector",
-              "BM25",
-              "FastAPI",
-              "TypeScript",
-              "Next.js",
-              "Docker",
-              "Unity OpenXR",
-            ].map((tech) => (
-              <span
-                key={tech}
-                className="rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 px-2.5 py-0.5 text-xs font-mono text-slate-800 dark:text-slate-300 font-semibold"
+          {/* Core Tech Stack Pills & Scroll Prompt */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-xs font-mono text-slate-500 font-bold mr-1">Stack:</span>
+              {[
+                "Python",
+                "PyTorch",
+                "pgvector",
+                "BM25",
+                "FastAPI",
+                "TypeScript",
+                "Next.js",
+                "Docker",
+                "Unity OpenXR",
+              ].map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 px-2.5 py-0.5 text-xs font-mono text-slate-800 dark:text-slate-300 font-semibold"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <motion.a
+              href="#experience"
+              aria-label="Scroll to experience"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.5 }}
+              className="inline-flex items-center gap-1.5 self-start sm:self-auto text-xs font-mono font-bold text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors py-1 px-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50"
+            >
+              <span>Scroll to explore</span>
+              <motion.div
+                animate={{ y: [0, 3, 0] }}
+                transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
               >
-                {tech}
-              </span>
-            ))}
+                <ChevronDown className="h-3.5 w-3.5 text-indigo-500" />
+              </motion.div>
+            </motion.a>
           </div>
         </motion.div>
       </div>

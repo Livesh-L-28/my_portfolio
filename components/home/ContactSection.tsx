@@ -107,7 +107,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       <div className="absolute inset-0 bg-tech-dots -z-20 opacity-30 dark:opacity-15 pointer-events-none" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 32, scale: 0.99 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           className="glass-card bento-hairline rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden dark:bg-slate-900/60 dark:border-slate-800"
         >
           {/* Subtle diagonal ambient glow within card */}
@@ -119,7 +123,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             <span className="h-1.5 w-1.5 rounded-full bg-indigo-600 animate-pulse" />
             {!standalone ? (
               <>
-                <span className="font-bold">06</span>
+                <span className="font-bold">05</span>
                 <span className="text-indigo-300 dark:text-indigo-600">/</span>
                 <span>Direct Inquiries &amp; Opportunities</span>
               </>
@@ -414,7 +418,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -191,9 +191,9 @@ export const SimpleProjectCards: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"
         >
@@ -253,11 +253,17 @@ export const SimpleProjectCards: React.FC = () => {
           {filteredProjects.map((project, index) => (
             <motion.article
               key={project.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.45, delay: index * 0.08, ease: "easeOut" }}
-              className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between group hover:border-slate-300 dark:hover:border-slate-700"
+              initial={{ opacity: 0, y: 36, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: false, amount: 0.12 }}
+              whileHover={{ y: -6, transition: { duration: 0.2 } }}
+              transition={{
+                type: "spring",
+                stiffness: 110,
+                damping: 18,
+                delay: index * 0.07,
+              }}
+              className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-200 flex flex-col justify-between group hover:border-indigo-300 dark:hover:border-indigo-700/60 relative"
             >
               <div>
                 {/* 16:9 Thumbnail Image */}

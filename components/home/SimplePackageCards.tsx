@@ -192,9 +192,9 @@ export const SimplePackageCards: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10"
         >
@@ -233,10 +233,16 @@ export const SimplePackageCards: React.FC = () => {
             return (
               <motion.div
                 key={pkg.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
+                initial={{ opacity: 0, y: 30, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.15 }}
+                whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                transition={{
+                  type: "spring",
+                  stiffness: 120,
+                  damping: 18,
+                  delay: index * 0.06,
+                }}
                 onClick={() => handleSelectPackage(pkg.id)}
                 className={`rounded-2xl border p-4.5 flex flex-col justify-between transition-all duration-200 cursor-pointer shadow-xs ${
                   isSelected
@@ -337,9 +343,9 @@ export const SimplePackageCards: React.FC = () => {
 
         {/* Interactive Quick-Start Python Snippet Terminal */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
+          initial={{ opacity: 0, y: 30, scale: 0.99 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 p-5 sm:p-6 shadow-sm"
         >

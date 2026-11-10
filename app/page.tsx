@@ -4,10 +4,18 @@ import { SimpleExperienceCards } from "@/components/home/SimpleExperienceCards";
 import { SimpleProjectCards } from "@/components/home/SimpleProjectCards";
 import { SimplePackageCards } from "@/components/home/SimplePackageCards";
 import { ContactSection } from "@/components/home/ContactSection";
+import { ScrollProgressTracker } from "@/components/ui/ScrollProgressTracker";
+import { ScrollAmbientGlow } from "@/components/ui/ScrollAmbientGlow";
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col w-full overflow-x-clip">
+    <div className="flex flex-col w-full overflow-x-clip relative">
+      {/* Scroll-Driven Animations: Top Progress Bar & Floating Section Spy */}
+      <ScrollProgressTracker />
+
+      {/* Scroll-Driven Dynamic Ambient Lighting */}
+      <ScrollAmbientGlow />
+
       {/* 1. Profile Details Header (GitHub, Bio, Links, Education, Screening Facts) */}
       <SimpleProfileHeader />
 
