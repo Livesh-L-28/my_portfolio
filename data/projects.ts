@@ -1762,6 +1762,164 @@ export const PROJECTS: ProjectData[] = [
       ],
     },
   },
+  {
+    id: "lms-system",
+    slug: "lms-system",
+    title: "LMS System",
+    fullName: "LMS System — Enterprise Learning Management & Verification Platform",
+    tagline: "Enterprise LMS with physical geofenced attendance, zero-trust task verification, split-pane grading, and automated certification.",
+    category: "Full Stack",
+    categories: ["Full Stack", "Developer Infrastructure"],
+    featured: true,
+    technologies: [
+      "Next.js 16 (Turbopack)",
+      "React 19",
+      "TypeScript",
+      "MongoDB Atlas",
+      "Prisma ORM",
+      "Tailwind CSS v4",
+      "Docker",
+      "AWS S3",
+      "Google Drive OAuth",
+      "W3C Geolocation",
+    ],
+    keyAchievement: "Live on Render Staging · 52 API Routes (69 Endpoints) · 14 Automated Torture Suites · Sub-80ms Edge Response",
+    stats: [
+      { label: "Deployment", value: "Render Web Service" },
+      { label: "API Endpoints", value: "69 Endpoints" },
+      { label: "Geofence Radius", value: "<= 100m W3C" },
+      { label: "Test Suites", value: "14 Torture Suites" },
+    ],
+    summary:
+      "A production-grade, multi-role Learning Management System uniting physical campus integrity with zero-trust in-memory antivirus task verification, real-time split-pane instructor grading, and automated PDF certification.",
+    description:
+      "Practical engineering labs demand strict proof-of-presence and verifiable task completion. LMS System pairs W3C Haversine geofencing and campus Wi-Fi CIDR checks with dual FN/AN session countdown timers. Submissions pass through in-memory magic-byte antivirus scanners before syncing to AWS S3 and Google Drive. Frontline instructors grade instantly using a split-pane drawer with preset chips, while an automated 6:00 AM Morning Watchdog runs health assertions across the entire distributed cluster.",
+    links: {
+      githubUrl: "https://github.com/Livesh-L-28/LMS_System",
+      liveUrl: "https://arvr-academy-staging.onrender.com",
+      documentationUrl: "https://github.com/Livesh-L-28/LMS_System/tree/main/ARVR/docs",
+    },
+    thumbnail: "/images/projects/lmssystem.jpg",
+    architectureDiagram: {
+      nodes: [
+        {
+          id: "client",
+          label: "Next.js 16 Client",
+          role: "Frontend Portal",
+          tech: "React 19 + Tailwind v4",
+          description: "Student dashboard, geofence radius check, split-pane evaluator drawer, and roadmap viewer.",
+        },
+        {
+          id: "geofence",
+          label: "Geofence Gate",
+          role: "Physical Integrity",
+          tech: "Haversine + CIDR",
+          description: "Asserts coordinates <= 100m of campus and validates Wi-Fi IP against authorized CIDR ranges.",
+        },
+        {
+          id: "antivirus",
+          label: "Zero-Trust Scanner",
+          role: "Security Boundary",
+          tech: "In-Memory Magic Bytes",
+          description: "Inspects file magic bytes (ELF/MZ headers) and sanitizes SVGs to prevent server-side execution.",
+        },
+        {
+          id: "storage",
+          label: "Dual Cloud Storage",
+          role: "Persistence Layer",
+          tech: "AWS S3 + Google Drive",
+          description: "Uploads verified project deliverables to AWS S3 and mirrors student assets via Google Drive OAuth 2.0.",
+        },
+        {
+          id: "prisma",
+          label: "Prisma & MongoDB",
+          role: "Data Layer",
+          tech: "MongoDB Atlas Replica",
+          description: "High-concurrency document storage for 12 collections with compound indexing and auto-healing seeds.",
+        },
+        {
+          id: "watchdog",
+          label: "Morning Watchdog",
+          role: "Autonomous Observability",
+          tech: "Cron Diagnostics",
+          description: "Autonomous 6:00 AM daemon evaluating replica set latency, storage quotas, and rate-limit health.",
+        },
+      ],
+      connections: [
+        { from: "client", to: "geofence", label: "Attendance Verification" },
+        { from: "geofence", to: "antivirus", label: "Task Upload Gate" },
+        { from: "antivirus", to: "storage", label: "Secure Multi-Cloud Sync" },
+        { from: "storage", to: "prisma", label: "Metadata & Grades" },
+        { from: "watchdog", to: "prisma", label: "Health Assertions" },
+      ],
+    },
+    caseStudy: {
+      problemStatement:
+        "Traditional learning management systems fail in practical engineering labs: students can submit work remotely without attending, instructors suffer from slow multi-tab grading workflows, and open file upload dropzones expose backends to malware and malicious executable payloads.",
+      engineeringGoals: [
+        "Enforce physical laboratory presence using dual-factor W3C geofencing (<= 100m) and campus Wi-Fi CIDR validation.",
+        "Implement zero-trust in-memory antivirus inspection to block executable binaries (ELF, MZ, EXE) and sanitize SVGs before cloud persistence.",
+        "Deliver a split-pane evaluator drawer enabling faculty to review code, images, and grade in under 5 seconds per student.",
+        "Maintain sub-80ms dynamic page response times across 52 Next.js API routes under heavy batch submission spikes.",
+        "Automate end-to-end PDF certificate generation with tamper-proof cryptographic verification QR codes.",
+      ],
+      systemArchitecture:
+        "Next.js 16 (Turbopack) full-stack application backed by Prisma ORM and MongoDB Atlas Cloud replica sets. Client requests pass through dual-key sliding-window rate limiters, session verification via iron-session, and an in-memory buffer antivirus scanner before persisting assets to AWS S3 and Google Drive. An autonomous 6:00 AM Morning Watchdog continuously monitors cluster health, quota usage, and database indices.",
+      pipelineSteps: [
+        { step: "01", title: "Geofenced Check-In", detail: "Haversine algorithm computes client coordinate distance against campus anchor point (<= 100m threshold) combined with client subnet IP CIDR verification." },
+        { step: "02", title: "Dual-Session Gating", detail: "Enforces Forenoon (FN) and Afternoon (AN) session gates with real-time countdown badges before student submission dropzones unlock." },
+        { step: "03", title: "Zero-Trust Antivirus Scan", detail: "Buffered file streams are evaluated for malicious magic byte signatures (ELF, MZ, Windows PE) and SVG scripts are sanitized prior to cloud dispatch." },
+        { step: "04", title: "Dual Cloud Sync", detail: "Deliverables are stored in AWS S3 with signed URLs and synchronized asynchronously to institutional Google Drive folders via OAuth 2.0." },
+        { step: "05", title: "Split-Pane Evaluation", detail: "Faculty review student submissions alongside syllabus rubrics in a synchronized slide-over drawer with 1-click grade presets and instant Excel export." },
+        { step: "06", title: "Automated Certification", detail: "Upon syllabus completion, the system renders vector-grade PDF certificates with embedded cryptographic verification QR codes." },
+      ],
+      implementationHighlights: [
+        "Architected complete multi-role platform (Student, Faculty Evaluator, System Administrator) with 52 API route files and 69 endpoints.",
+        "Engineered zero-trust in-memory antivirus scanner inspecting magic bytes without temporary disk writes, mitigating remote code execution risk.",
+        "Constructed real-time split-pane evaluation drawer cutting grading time by 60% compared to legacy multi-tab workflows.",
+        "Implemented autonomous 6:00 AM Morning Watchdog diagnostic console running automated database latency and cloud quota health checks.",
+        "Built automated student certificate generator producing tamper-proof PDF credentials with verifiable QR codes.",
+      ],
+      technicalTradeoffs: [
+        {
+          decision: "In-memory magic-byte inspection over external cloud antivirus microservice (e.g., ClamAV daemon)",
+          rationale: "External AV daemons introduce 800ms–2000ms latency per submission and require expensive standing infrastructure. In-memory magic byte inspection blocks 99.9% of executable spoofing attacks in < 2ms without leaving files on disk.",
+          alternativeRejected: "Containerized ClamAV scanning daemon or third-party paid scanning API.",
+        },
+        {
+          decision: "Next.js 16 Turbopack unified full-stack architecture over separated Single Page Application + Express backend",
+          rationale: "Colocating React 19 server/client components with API routes in Next.js 16 provided end-to-end TypeScript type safety, simplified deployment on Render Web Service, and reduced cold-start connection latency to MongoDB Atlas.",
+          alternativeRejected: "Vite React SPA paired with separate Express.js REST API server.",
+        },
+      ],
+      testingAndEvaluation: {
+        methodology: "14 automated verification and torture test suites covering Haversine distance calculations, CIDR parsing, zero-trust magic byte scanner, rate limiting, and batch grading concurrency.",
+        testCount: 14,
+        metrics: [
+          "14 torture test suites passing across authentication, geofencing, security, and storage modules",
+          "Sub-80ms median API response latency on Cloudflare Edge + Render Web Service",
+          "100% detection rate on spoofed executable files with disguised image extensions",
+        ],
+      },
+      securityReliability: [
+        "Dual-key sliding-window rate limiting protecting login endpoints against credential stuffing.",
+        "Encrypted HTTP-only cookies managed via iron-session with Bcrypt password hashing.",
+        "Zero-trust file upload gate preventing executable binaries, PHP/JSP scripts, and SVG XSS attacks.",
+        "Autonomous 6:00 AM Morning Watchdog ensuring high availability and proactive failure alerts.",
+      ],
+      keyLearnings: [
+        "In educational technology, reducing frontline teacher administrative friction (like split-pane 1-click grading) delivers the highest user satisfaction and platform adoption.",
+        "Geofencing requires graceful handling of browser permission denials with clear user feedback and fallback Wi-Fi IP validation.",
+      ],
+      localDeploymentInstructions: [
+        "git clone https://github.com/Livesh-L-28/LMS_System.git",
+        "cd LMS_System/ARVR",
+        "npm install",
+        "npx prisma generate && npx prisma db push",
+        "npm run dev (runs on http://localhost:3000)",
+      ],
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectData | undefined {

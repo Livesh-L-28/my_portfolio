@@ -148,6 +148,8 @@ export function getProject3DType(slug: string): Project3DType {
       return 'stock';
     case 'skill-ascend':
     case 'ai-skill-assistance':
+    case 'lms-system':
+    case 'lms_system':
       return 'skillascend';
     case 'ai-visual-memory':
     case 'visualmemory':

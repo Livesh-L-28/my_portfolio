@@ -54,6 +54,23 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
     simulatorUrl: "/projects/nexarag#sandbox",
   },
   {
+    id: "lms-system",
+    slug: "lms-system",
+    title: "LMS System — Enterprise Platform",
+    category: "Full Stack & Cloud",
+    badgeMetric: "🌐 Live Staging · 52 API Routes",
+    thumbnail: "/images/projects/lmssystem.jpg",
+    tagline:
+      "Enterprise Learning Management System with W3C geofenced attendance, zero-trust in-memory antivirus task verification, and split-pane grading.",
+    keyPoints: [
+      "Physical campus integrity (<= 100m) with W3C coordinates and Wi-Fi CIDR checks",
+      "Zero-trust in-memory antivirus magic-byte scanner preventing binary code execution",
+    ],
+    technologies: ["Next.js 16", "React 19", "MongoDB", "Prisma", "Docker", "AWS S3"],
+    githubUrl: "https://github.com/Livesh-L-28/LMS_System",
+    liveUrl: "https://arvr-academy-staging.onrender.com",
+  },
+  {
     id: "sentinel-ai",
     slug: "sentinel-ai",
     title: "Sentinel AI — Autonomous Guardrail Gateway",
@@ -142,8 +159,9 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
 ];
 
 const CATEGORY_TABS = [
-  { id: "all", label: "All Projects (6)" },
+  { id: "all", label: "All Projects (7)" },
   { id: "LLM & Hybrid RAG", label: "⚡ Hybrid RAG" },
+  { id: "Full Stack & Cloud", label: "🎓 Full-Stack LMS" },
   { id: "AI Security & Vision", label: "🛡️ Security & Guardrails" },
   { id: "Clinical VR & Vision", label: "🥽 Clinical VR" },
   { id: "FinTech & Enterprise ML", label: "📊 FinTech & ML" },
@@ -189,7 +207,7 @@ export const SimpleProjectCards: React.FC = () => {
               Featured Projects
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 font-sans leading-relaxed font-medium max-w-xl">
-              Curated production systems from <a href="https://github.com/Livesh-L-28" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">@Livesh-L-28</a> covering Hybrid RAG, FinTech churn prediction, clinical VR, and in-process LLM security.
+              Curated production systems from <a href="https://github.com/Livesh-L-28" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">@Livesh-L-28</a> covering Hybrid RAG, Full-Stack LMS, FinTech churn prediction, clinical VR, and in-process LLM security.
             </p>
           </div>
 
@@ -197,7 +215,7 @@ export const SimpleProjectCards: React.FC = () => {
             href="/projects"
             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 shadow-2xs transition-all hover:translate-x-0.5 self-start sm:self-auto shrink-0"
           >
-            <span>All 12 Projects</span>
+            <span>All 14 Projects</span>
             <ArrowRight className="h-3.5 w-3.5 text-indigo-500" />
           </Link>
         </motion.div>
