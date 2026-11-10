@@ -15,6 +15,8 @@ import {
   CheckCircle2,
   Copy,
   Check,
+  Cpu,
+  Shield,
 } from "lucide-react";
 import { GithubIcon, PythonIcon } from "@/components/ui/Icons";
 import { ProjectData } from "@/lib/types";
@@ -556,14 +558,38 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 </a>
               )}
 
+              {/* NexaRAG Simulator Shortcut */}
+              {project.slug === "nexarag" && (
+                <Link
+                  href="/projects/nexarag#sandbox"
+                  aria-label="Launch NexaRAG Retrieval Simulator"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/60 px-3.5 text-xs font-mono font-bold text-cyan-800 dark:text-cyan-300 hover:bg-cyan-100 dark:hover:bg-cyan-900/60 transition-all shadow-2xs hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <Cpu className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
+                  <span>Simulator</span>
+                </Link>
+              )}
+
+              {/* Sentinel AI Security Playground Shortcut */}
+              {project.slug === "sentinel-ai" && (
+                <Link
+                  href="/projects/sentinel-ai#security-sandbox"
+                  aria-label="Launch Sentinel AI Security Playground"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/60 px-3.5 text-xs font-mono font-bold text-red-800 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-900/60 transition-all shadow-2xs hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <Shield className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
+                  <span>Security Lab</span>
+                </Link>
+              )}
+
               {/* Venipuncture VR: Navigate directly to the 5-demo gallery */}
               {project.slug === "venipuncture-vr" ? (
                 <Link
                   href={`/projects/${project.slug}#demos-gallery`}
                   aria-label={`Watch all 5 ${project.title} demonstrations`}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-sky-300 bg-sky-50 px-3.5 text-xs font-sans font-semibold text-sky-800 hover:bg-sky-100 transition-all cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/60 px-3.5 text-xs font-sans font-semibold text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-all cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                 >
-                  <Play className="h-3.5 w-3.5 fill-sky-700 text-sky-700" />
+                  <Play className="h-3.5 w-3.5 fill-sky-700 text-sky-700 dark:fill-sky-400 dark:text-sky-400" />
                   <span>5 VR Demos</span>
                 </Link>
               ) : (
@@ -579,9 +605,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                       )
                     }
                     aria-label={`Watch ${project.title} Demo Video`}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-sky-300 bg-sky-50 px-3.5 text-xs font-sans font-semibold text-sky-800 hover:bg-sky-100 transition-all cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/60 px-3.5 text-xs font-sans font-semibold text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-all cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                   >
-                    <Play className="h-3.5 w-3.5 fill-sky-700 text-sky-700" />
+                    <Play className="h-3.5 w-3.5 fill-sky-700 text-sky-700 dark:fill-sky-400 dark:text-sky-400" />
                     <span>Watch Demo</span>
                   </button>
                 )
