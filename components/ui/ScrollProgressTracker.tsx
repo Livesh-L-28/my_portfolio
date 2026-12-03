@@ -95,10 +95,10 @@ export const ScrollProgressTracker: React.FC = () => {
         />
       </div>
 
-      {/* 2. Floating Section Spy Dock (Desktop / Tablet) */}
+      {/* 2. Floating Section Spy Dock (Ultra-Wide Desktops Only to prevent crowding content) */}
       <aside
         aria-label="Page navigation"
-        className={`fixed right-4 sm:right-6 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-end gap-3 pointer-events-auto select-none transition-opacity duration-300 ${
+        className={`fixed right-4 sm:right-6 top-1/2 -translate-y-1/2 z-40 hidden 2xl:flex flex-col items-end gap-3 pointer-events-auto select-none transition-opacity duration-300 ${
           hasScrolled ? "opacity-100" : "opacity-40 hover:opacity-100"
         }`}
       >

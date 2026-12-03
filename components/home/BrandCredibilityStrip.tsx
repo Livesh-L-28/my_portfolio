@@ -93,8 +93,8 @@ export const BrandCredibilityStrip: React.FC = () => {
             </div>
           </div>
 
-          {/* Badges Flow */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          {/* Badges Flow: calm neutral editorial styling */}
+          <div className="flex flex-wrap items-center gap-2">
             {BRANDS.map((brand, idx) => (
               <motion.div
                 key={brand.id}
@@ -102,26 +102,18 @@ export const BrandCredibilityStrip: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-20px" }}
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
-                className="group inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 px-3 py-1.5 shadow-2xs transition-all hover:border-indigo-400 dark:hover:border-indigo-600 hover:shadow-xs"
+                className="group inline-flex items-center gap-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 px-3 py-1.5 shadow-2xs transition-all hover:border-indigo-300 dark:hover:border-indigo-700"
               >
-                <div className="flex items-center gap-1.5">
-                  <span className="font-sans font-bold text-slate-950 dark:text-white text-xs">
-                    {brand.name}
-                  </span>
-                  <span
-                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded border font-semibold ${brand.badgeColor}`}
-                  >
-                    {brand.roleOrHonor}
-                  </span>
-                </div>
-
+                <span className="font-sans font-bold text-slate-950 dark:text-white text-xs">
+                  {brand.name}
+                </span>
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 font-semibold">
+                  {brand.roleOrHonor}
+                </span>
                 {brand.metric && (
-                  <>
-                    <span className="text-slate-300 dark:text-slate-700 select-none">•</span>
-                    <span className="text-[11px] font-mono text-slate-700 dark:text-slate-300 font-semibold group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                      {brand.metric}
-                    </span>
-                  </>
+                  <span className="hidden sm:inline text-[11px] font-mono text-indigo-700 dark:text-indigo-400 font-semibold">
+                    · {brand.metric}
+                  </span>
                 )}
               </motion.div>
             ))}

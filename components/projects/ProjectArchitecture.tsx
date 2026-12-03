@@ -47,83 +47,93 @@ export const ProjectArchitecture: React.FC<ProjectArchitectureProps> = ({
         </div>
       </div>
 
-      {/* Horizontal Flow Diagram for Mobile & Desktop */}
-      <div className="overflow-x-auto pb-4 pt-1 scrollbar-none">
-        <div className="flex items-center gap-2 min-w-max">
-          {architecture.nodes.map((node, index) => {
-            const isSelected = selectedNode.id === node.id;
-            const isLast = index === architecture.nodes.length - 1;
-            const isDirectlyConnected =
-              incoming.some((c) => c.from === node.id) ||
-              outgoing.some((c) => c.to === node.id);
+      {/* Wrapped grid on desktop; horizontal scroll with cue on mobile/tablet */}
+      <div className="relative">
+        <div className="lg:hidden flex items-center justify-end gap-1 text-[10px] font-mono text-slate-500 dark:text-slate-400 mb-1.5">
+          <span>Swipe stages</span>
+          <ArrowRight className="h-3 w-3" />
+        </div>
+        <div className="overflow-x-auto lg:overflow-visible pb-4 pt-1 scrollbar-none">
+          <div className="flex lg:grid lg:grid-cols-3 items-stretch gap-2 lg:gap-3 min-w-max lg:min-w-0">
+            {architecture.nodes.map((node, index) => {
+              const isSelected = selectedNode.id === node.id;
+              const isLast = index === architecture.nodes.length - 1;
+              const isDirectlyConnected =
+                incoming.some((c) => c.from === node.id) ||
+                outgoing.some((c) => c.to === node.id);
 
-            return (
-              <React.Fragment key={node.id}>
-                <button
-                  type="button"
-                  onClick={() => setSelectedNode(node)}
-                  className={`group relative flex flex-col items-start rounded-xl border p-3 text-left transition-all cursor-pointer min-w-[170px] ${
-                    isSelected
-                      ? "border-indigo-600 bg-indigo-50/90 dark:bg-indigo-950/50 ring-2 ring-indigo-500 text-slate-950 dark:text-white shadow-xs"
-                      : isDirectlyConnected
-                      ? "border-indigo-300 dark:border-indigo-800/80 bg-indigo-50/40 dark:bg-indigo-950/20 text-slate-900 dark:text-slate-100"
-                      : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200"
-                  }`}
-                  aria-pressed={isSelected}
-                >
-                  <div className="flex w-full items-center justify-between gap-1 mb-1.5">
-                    <span
-                      className={`text-[10px] font-mono font-bold ${
+              return (
+                <React.Fragment key={node.id}>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedNode(node)}
+                    className={`group relative flex flex-col items-start rounded-xl border p-3.5 text-left transition-all cursor-pointer min-w-[180px] lg:min-w-0 ${
+                      isSelected
+                        ? "border-indigo-600 bg-indigo-50/90 dark:bg-indigo-950/50 ring-2 ring-indigo-500 text-slate-950 dark:text-white shadow-xs"
+                        : isDirectlyConnected
+                        ? "border-indigo-300 dark:border-indigo-800/80 bg-indigo-50/40 dark:bg-indigo-950/20 text-slate-900 dark:text-slate-100"
+                        : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200"
+                    }`}
+                    aria-pressed={isSelected}
+                  >
+                    <div className="flex w-full items-center justify-between gap-1 mb-1.5">
+                      <span
+                        className={`text-[10px] font-mono font-bold ${
+                          isSelected
+                            ? "text-indigo-600 dark:text-indigo-400"
+                            : isDirectlyConnected
+                            ? "text-indigo-700 dark:text-indigo-300"
+                            : "text-slate-600 dark:text-slate-400"
+                        }`}
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded font-bold ${
+                          isSelected
+                            ? "bg-indigo-600 text-white"
+                            : isDirectlyConnected
+                            ? "bg-indigo-100 dark:bg-indigo-900/60 text-indigo-900 dark:text-indigo-200"
+                            : "bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200"
+                        }`}
+                      >
+                        {node.role}
+                      </span>
+                    </div>
+                    <h4 className="text-xs font-bold text-slate-950 dark:text-white font-sans">
+                      {node.label}
+                    </h4>
+                    <p
+                      className={`text-[10px] font-mono mt-1 line-clamp-1 ${
                         isSelected
-                          ? "text-indigo-600 dark:text-indigo-400"
-                          : isDirectlyConnected
-                          ? "text-indigo-700 dark:text-indigo-300"
+                          ? "text-indigo-800 dark:text-indigo-300 font-semibold"
                           : "text-slate-600 dark:text-slate-400"
                       }`}
                     >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded font-bold ${
-                        isSelected
-                          ? "bg-indigo-600 text-white"
-                          : isDirectlyConnected
-                          ? "bg-indigo-100 dark:bg-indigo-900/60 text-indigo-900 dark:text-indigo-200"
-                          : "bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200"
+                      {node.tech}
+                    </p>
+                  </button>
+
+                  {!isLast && (
+                    <div
+                      className={`flex lg:hidden items-center justify-center px-0.5 transition-colors ${
+                        outgoing.some((c) => c.to === architecture.nodes[index + 1]?.id)
+                          ? "text-indigo-600 dark:text-indigo-400 font-bold"
+                          : "text-slate-400 dark:text-slate-600"
                       }`}
                     >
-                      {node.role}
-                    </span>
-                  </div>
-                  <h4 className="text-xs font-bold text-slate-950 dark:text-white font-sans">
-                    {node.label}
-                  </h4>
-                  <p
-                    className={`text-[10px] font-mono mt-1 line-clamp-1 ${
-                      isSelected
-                        ? "text-indigo-800 dark:text-indigo-300 font-semibold"
-                        : "text-slate-600 dark:text-slate-400"
-                    }`}
-                  >
-                    {node.tech}
-                  </p>
-                </button>
-
-                {!isLast && (
-                  <div
-                    className={`flex items-center justify-center px-0.5 transition-colors ${
-                      outgoing.some((c) => c.to === architecture.nodes[index + 1]?.id)
-                        ? "text-indigo-600 dark:text-indigo-400 font-bold"
-                        : "text-slate-400 dark:text-slate-600"
-                    }`}
-                  >
-                    <ArrowRight className="h-4 w-4" />
-                  </div>
-                )}
-              </React.Fragment>
-            );
-          })}
+                      <ArrowRight className="h-4 w-4" />
+                    </div>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
         </div>
+        <div
+          aria-hidden="true"
+          className="lg:hidden pointer-events-none absolute top-6 right-0 bottom-4 w-8 bg-gradient-to-l from-white dark:from-slate-900 to-transparent"
+        />
       </div>
 
       {/* Selected Node Inspector Detail Card */}

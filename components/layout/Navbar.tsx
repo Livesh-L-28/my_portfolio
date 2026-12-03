@@ -114,7 +114,11 @@ export const Navbar: React.FC = () => {
           className="flex items-center gap-2.5 shrink-0 py-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 group select-none"
           aria-label="Livesh L. Portfolio - Home"
         >
-          <ProfileAvatar size="sm" showStatus={false} />
+          <ProfileAvatar
+            size="sm"
+            showStatus={false}
+            src="https://avatars.githubusercontent.com/u/179620276?v=4"
+          />
           <div className="flex flex-col justify-center leading-tight">
             <div className="flex items-center gap-1.5 whitespace-nowrap">
               <span className="font-sans font-bold text-sm tracking-tight text-slate-950 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors whitespace-nowrap">

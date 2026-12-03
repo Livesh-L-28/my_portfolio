@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState } from "react";
@@ -231,7 +230,7 @@ export const SimplePackageCards: React.FC = () => {
   return (
     <section id="packages" className="relative py-16 sm:py-24 border-b border-slate-200/80 dark:border-slate-800/80">
       <div id="opensource" className="absolute -top-24 pointer-events-none" />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -314,26 +313,18 @@ export const SimplePackageCards: React.FC = () => {
                     {pkg.summary}
                   </p>
 
-                  {/* Shields Badges */}
-                  <div className="space-y-1.5 my-2.5">
-                    <img
-                      src={`https://img.shields.io/pypi/dm/${pkg.distName}.svg?color=10b981&label=downloads/mo&style=flat-square`}
-                      alt={`${pkg.distName} monthly downloads`}
-                      className="h-4 rounded shadow-2xs"
-                      loading="lazy"
-                    />
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <img
-                        src={`https://img.shields.io/pypi/v/${pkg.distName}.svg?color=${pkg.badgeVersionColor}&label=PyPI&style=flat-square`}
-                        alt={`PyPI release ${pkg.version}`}
-                        className="h-4 rounded shadow-2xs"
-                        loading="lazy"
-                      />
-                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-bold">
-                        <CheckCircle2 className="h-2.5 w-2.5 text-emerald-500" />
-                        <span>{pkg.testsCount} tests</span>
-                      </span>
-                    </div>
+                  {/* Native High-Craft Registry & Verification Chips (zero external SVG failure behind VPNs) */}
+                  <div className="flex items-center gap-1.5 flex-wrap my-3">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 font-bold">
+                      PyPI {pkg.version}
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 font-bold">
+                      <CheckCircle2 className="h-2.5 w-2.5 text-emerald-600 dark:text-emerald-400" />
+                      <span>{pkg.testsCount} tests</span>
+                    </span>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-medium">
+                      {pkg.pythonReq || "Python >= 3.9"}
+                    </span>
                   </div>
                 </div>
 

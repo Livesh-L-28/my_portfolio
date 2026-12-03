@@ -38,7 +38,7 @@ export const SimpleProfileHeader: React.FC = () => {
 
   return (
     <section id="profile" className="relative pt-8 pb-14 sm:pt-12 sm:pb-20 border-b border-slate-200/80 dark:border-slate-800/80">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

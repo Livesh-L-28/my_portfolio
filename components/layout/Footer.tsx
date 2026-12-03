@@ -16,7 +16,11 @@ export const Footer: React.FC = () => {
           {/* Col 1: Bio & Monogram */}
           <div className="md:col-span-2 space-y-3.5">
             <div className="flex items-center gap-3">
-              <ProfileAvatar size="sm" showStatus={true} />
+              <ProfileAvatar
+                size="sm"
+                showStatus={true}
+                src="https://avatars.githubusercontent.com/u/179620276?v=4"
+              />
               <div className="flex items-center gap-2">
                 <span className="font-bold tracking-tight text-slate-900 dark:text-white text-sm">
                   Livesh L
@@ -159,7 +163,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 font-mono">
-          <p>© 2026 Livesh L · Built with Next.js, Three.js & Tailwind CSS.</p>
+          <p>© 2026 Livesh L · Built with Next.js, TypeScript &amp; Tailwind CSS.</p>
           <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 shadow-2xs">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-slate-700 dark:text-slate-300 font-medium">

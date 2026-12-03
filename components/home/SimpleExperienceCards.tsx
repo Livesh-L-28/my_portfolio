@@ -9,7 +9,7 @@ import { EXPERIENCES } from "@/data/experience";
 export const SimpleExperienceCards: React.FC = () => {
   return (
     <section id="experience" className="relative py-16 sm:py-24 border-b border-slate-200/80 dark:border-slate-800/80">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -107,20 +107,32 @@ export const SimpleExperienceCards: React.FC = () => {
                 </div>
               </div>
 
-              {/* Technologies Stack Footer */}
-              <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-1.5">
-                {exp.technologies.slice(0, 5).map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[11px] font-mono text-slate-700 dark:text-slate-300 font-medium"
+              {/* Technologies Stack & Linked Case Study Footer */}
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {exp.technologies.slice(0, 4).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[11px] font-mono text-slate-700 dark:text-slate-300 font-medium"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                  {exp.technologies.length > 4 && (
+                    <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                      +{exp.technologies.length - 4}
+                    </span>
+                  )}
+                </div>
+
+                {exp.projectsLinked && exp.projectsLinked.length > 0 && (
+                  <Link
+                    href={`/projects/${exp.projectsLinked[0]}`}
+                    className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-indigo-700 dark:text-indigo-400 hover:underline shrink-0"
                   >
-                    {tech}
-                  </span>
-                ))}
-                {exp.technologies.length > 5 && (
-                  <span className="text-[10px] font-mono text-slate-400">
-                    +{exp.technologies.length - 5}
-                  </span>
+                    <span>Case Study</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
                 )}
               </div>
             </motion.div>

@@ -42,6 +42,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [deliveryMode, setDeliveryMode] = useState<"server" | "mailto_fallback">("mailto_fallback");
   const [formCopied, setFormCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -60,7 +61,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
     setIsSubmitting(true);
 
-    // Copy formatted inquiry to clipboard automatically so webmail-only recruiters never lose their draft
+    // Copy formatted inquiry to clipboard automatically so recruiters never lose their draft
     const formatted = `From: ${formData.name} (${formData.email})\nTopic: ${formData.inquiryType}\n\n${formData.message}`;
     try {
       if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -71,19 +72,34 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       // fallback
     }
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (res.ok && data?.sent) {
+        setDeliveryMode("server");
+        setIsSubmitting(false);
+        setSubmitted(true);
+        return;
+      }
+    } catch {
+      // Fall through cleanly to mailto fallback
+    }
 
-      // Construct mailto link
-      const subject = encodeURIComponent(
-        `[${formData.inquiryType}] Inbound Inquiry from ${formData.name}`
-      );
-      const body = encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\nTopic: ${formData.inquiryType}\n\nMessage:\n${formData.message}`
-      );
-      window.location.href = `mailto:${PROFILE_LINKS.email}?subject=${subject}&body=${body}`;
-    }, 350);
+    setDeliveryMode("mailto_fallback");
+    setIsSubmitting(false);
+    setSubmitted(true);
+
+    const subject = encodeURIComponent(
+      `[${formData.inquiryType}] Inbound Inquiry from ${formData.name}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\nTopic: ${formData.inquiryType}\n\nMessage:\n${formData.message}`
+    );
+    window.location.href = `mailto:${PROFILE_LINKS.email}?subject=${subject}&body=${body}`;
   };
 
   const handleCopyFormattedMessage = async () => {
@@ -359,11 +375,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         {isSubmitting ? (
                           <>
                             <RefreshCw className="h-4 w-4 animate-spin text-white" />
-                            <span>Preparing Draft &amp; Copying...</span>
+                            <span>Sending Inquiry...</span>
                           </>
                         ) : (
                           <>
-                            <span>Draft Email &amp; Copy Message</span>
+                            <span>Send Message</span>
                             <ArrowRight className="h-4 w-4" />
                           </>
                         )}
@@ -383,10 +399,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                       <div>
                         <h4 className="font-sans font-bold text-slate-900 dark:text-white text-lg">
-                          Draft Ready &amp; Copied to Clipboard!
+                          {deliveryMode === "server"
+                            ? "Message Sent Successfully!"
+                            : "Draft Ready & Copied to Clipboard!"}
                         </h4>
                         <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm mx-auto">
-                          We launched your email client and also copied your formatted message to the clipboard so you can paste it into Gmail/Outlook directly if no desktop mail app is configured.
+                          {deliveryMode === "server"
+                            ? "Your inquiry has been delivered directly to Livesh's inbox. Expect a response within 24 hours."
+                            : "Your email client opened and your formatted message was copied to clipboard so you can paste it into Gmail or Outlook anytime."}
                         </p>
                       </div>
 

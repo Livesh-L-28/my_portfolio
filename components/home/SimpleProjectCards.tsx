@@ -211,7 +211,7 @@ export const SimpleProjectCards: React.FC = () => {
 
   return (
     <section id="projects" className="relative py-16 sm:py-24 border-b border-slate-200/80 dark:border-slate-800/80">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
