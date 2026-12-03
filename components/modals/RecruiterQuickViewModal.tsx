@@ -31,13 +31,19 @@ export const RecruiterQuickViewModal: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    }
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
         setIsOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isOpen]);
 
   const handleCopySummary = async () => {
@@ -164,10 +170,10 @@ export const RecruiterQuickViewModal: React.FC = () => {
                     Availability &amp; Notice
                   </span>
                   <p className="text-xs font-sans font-bold text-emerald-700 dark:text-emerald-400 leading-snug flex items-center gap-1">
-                    <span>Immediate / Summer 2026</span>
+                    <span>Immediate / 2027 Roles</span>
                   </p>
                   <p className="text-[11px] font-mono text-slate-600 dark:text-slate-400 mt-0.5">
-                    Graduating May 2027 (Co-Op / Full-Time)
+                    Graduating May 2027 (Full-Time / Co-Op)
                   </p>
                 </div>
 
@@ -248,7 +254,7 @@ export const RecruiterQuickViewModal: React.FC = () => {
                       </span>
                     </div>
                     <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans font-medium">
-                      Built the Leviathan anti-greenwashing audit platform using a scikit-learn ensemble (Random Forest, Gradient Boosting, Ridge) with a verified 0.88 R² durability score and ISO 14021 compliance reasoning.
+                      Built the Leviathan sustainability audit platform at Chargebee (0.88 R² ensemble + ISO 14021 reasoning) and published ROBUST-ADAPT (343 tests, 73.4% optimizer RAM reduction).
                     </p>
                   </div>
 
@@ -256,14 +262,14 @@ export const RecruiterQuickViewModal: React.FC = () => {
                   <div className="rounded-2xl border border-cyan-200 dark:border-cyan-900/60 bg-cyan-50/40 dark:bg-cyan-950/20 p-4">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold text-cyan-900 dark:text-cyan-300 font-sans">
-                        4. Computer Vision, Spatial XR &amp; Full Stack
+                        4. Full-Stack, Desktop ERP &amp; Spatial XR
                       </span>
                       <span className="text-[10px] font-mono text-cyan-700 dark:text-cyan-400 bg-cyan-100 dark:bg-cyan-900/60 px-2 py-0.5 rounded font-bold">
-                        SENTINEL &amp; XARC
+                        LMS · TexVibe · XR
                       </span>
                     </div>
                     <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans font-medium">
-                      Built SENTINEL AI with YOLOv8 &amp; ByteTrack 3D incursion gates; engineered the XARC Nexus desktop client in React/Electron with AWS S3 asset streaming; built Venipuncture VR in Unity &amp; OpenXR.
+                      Shipped SENTINEL AI (YOLOv8), Venipuncture VR (Unity OpenXR), a 52-route Next.js 16 LMS with geofencing &amp; antivirus upload gate, and TexVibe offline .NET 8 WPF GST ERP.
                     </p>
                   </div>
                 </div>
@@ -314,7 +320,7 @@ export const RecruiterQuickViewModal: React.FC = () => {
                   className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 px-3.5 py-2 text-xs font-sans font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 transition-all cursor-pointer shadow-xs active:scale-95"
                 >
                   <Play className="h-3.5 w-3.5 fill-indigo-600 dark:fill-indigo-400 text-indigo-600 dark:text-indigo-400" />
-                  <span>Watch 60s Pitch</span>
+                  <span>System Video Demo</span>
                 </button>
 
                 <button

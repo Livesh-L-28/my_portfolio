@@ -60,6 +60,8 @@ export const metadata: Metadata = {
     "aegis-resilience",
     "LogicFalcon",
     "logicfalcon",
+    "ROBUST-ADAPT",
+    "robust-adapt",
     "Sentinel AI",
     "AI Security",
     "Deterministic Testing",
@@ -184,10 +186,10 @@ const jsonLd = {
       "@type": "SoftwareSourceCode",
       "@id": "https://pypi.org/project/llmfirewall-core/",
       name: "llmfirewall-core",
-      version: "1.1.0",
+      version: "1.4.0",
       programmingLanguage: "Python",
       runtimePlatform: "Python 3.9+",
-      codeRepository: "https://github.com/Livesh-L-28/llmfirewall-core",
+      codeRepository: "https://github.com/Livesh-L-28/LLMFirewall",
       downloadUrl: "https://pypi.org/project/llmfirewall-core/",
       description:
         "High-performance, in-process prompt injection, DAN jailbreak interception, and PII masking firewall for LLMs (~0.02ms latency).",
@@ -217,10 +219,40 @@ const jsonLd = {
       version: "0.1.0",
       programmingLanguage: "Python",
       runtimePlatform: "Python 3.9+",
-      codeRepository: "https://github.com/Livesh-L-28/aegis-resilience",
+      codeRepository: "https://github.com/Livesh-L-28/AEGIS-Framework",
       downloadUrl: "https://pypi.org/project/aegis-resilience/",
       description:
         "Autonomous telemetry isolation and resilient incident root-cause remediation framework.",
+      author: {
+        "@id": `${siteUrl}/#person`,
+      },
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://pypi.org/project/logicfalcon/",
+      name: "logicfalcon",
+      version: "0.1.5",
+      programmingLanguage: "Python",
+      runtimePlatform: "Python 3.10+",
+      codeRepository: "https://github.com/Livesh-L-28/logicfalcon",
+      downloadUrl: "https://pypi.org/project/logicfalcon/",
+      description:
+        "AST-based Python code review engine with CLI, SDK, SARIF reporting, and Model Context Protocol (MCP) server.",
+      author: {
+        "@id": `${siteUrl}/#person`,
+      },
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://pypi.org/project/robust-adapt/",
+      name: "robust-adapt",
+      version: "1.0.0",
+      programmingLanguage: "Python",
+      runtimePlatform: "Python 3.10+",
+      codeRepository: "https://github.com/Livesh-L-28/robust-adapt",
+      downloadUrl: "https://pypi.org/project/robust-adapt/",
+      description:
+        "Robust and adaptive streaming machine learning library with concept drift detection, noise-robust losses, 8-bit LowMemoryAdamW, and 100:1 minority intelligence.",
       author: {
         "@id": `${siteUrl}/#person`,
       },
@@ -248,9 +280,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                localStorage.removeItem('portfolio-theme');
-                sessionStorage.removeItem('portfolio-theme');
-                document.documentElement.classList.remove('dark');
+                if (localStorage.getItem('portfolio-theme') === 'dark') {
+                  document.documentElement.classList.add('dark');
+                }
               } catch (_) {}
             `,
           }}

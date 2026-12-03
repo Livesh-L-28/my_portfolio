@@ -62,6 +62,17 @@ export const PyPIPackageIllustration: React.FC = () => {
       githubUrl: "https://github.com/Livesh-L-28/logicfalcon",
       modules: ["falcon.mcp", "falcon.ast", "falcon.remediate"],
     },
+    {
+      id: "robust-adapt",
+      distName: "robust-adapt",
+      importName: "robust_adapt",
+      version: "1.0.0",
+      description: "Robust & adaptive streaming ML with 8-bit LowMemoryAdamW & drift arbitration.",
+      command: "pip install robust-adapt",
+      pypiUrl: "https://pypi.org/project/robust-adapt/",
+      githubUrl: "https://github.com/Livesh-L-28/robust-adapt",
+      modules: ["robust_adapt.ala", "robust_adapt.rla", "robust_adapt.rao"],
+    },
   ];
 
   const [activePkgIdx, setActivePkgIdx] = useState(0);

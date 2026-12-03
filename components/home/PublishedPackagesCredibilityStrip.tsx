@@ -16,7 +16,7 @@ const PACKAGES: QuickPackage[] = [
   {
     name: "LLMFirewall Core",
     dist: "llmfirewall-core",
-    version: "v1.1.0",
+    version: "v1.4.0",
     install: "pip install llmfirewall-core",
     pypiUrl: "https://pypi.org/project/llmfirewall-core/",
   },
@@ -37,9 +37,16 @@ const PACKAGES: QuickPackage[] = [
   {
     name: "LogicFalcon",
     dist: "logicfalcon",
-    version: "v0.1.2",
+    version: "v0.1.5",
     install: "pip install logicfalcon",
     pypiUrl: "https://pypi.org/project/logicfalcon/",
+  },
+  {
+    name: "ROBUST-ADAPT",
+    dist: "robust-adapt",
+    version: "v1.0.0",
+    install: "pip install robust-adapt",
+    pypiUrl: "https://pypi.org/project/robust-adapt/",
   },
 ];
 

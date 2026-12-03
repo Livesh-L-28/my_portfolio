@@ -32,13 +32,19 @@ export const PitchVideoModal: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    }
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
         setIsOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isOpen]);
 
   // Pause video on close
@@ -105,10 +111,10 @@ export const PitchVideoModal: React.FC = () => {
                     id="pitch-modal-title"
                     className="font-sans font-bold text-slate-950 dark:text-white text-sm sm:text-base leading-tight"
                   >
-                    Livesh L. — 60-Second AI Systems Pitch
+                    NexaRAG — Live System Walkthrough Demo
                   </h3>
                   <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                    Production LLM Systems · Hybrid RAG · AI Security
+                    Hybrid RAG (pgvector + BM25) · NeMo Guardrails · Citation Tracking
                   </p>
                 </div>
               </div>
@@ -116,7 +122,7 @@ export const PitchVideoModal: React.FC = () => {
               <div className="flex items-center gap-2">
                 <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-[10px] font-mono text-emerald-800 dark:text-emerald-300 font-bold">
                   <Clock className="h-3 w-3" />
-                  <span>~60 Seconds</span>
+                  <span>System Demo</span>
                 </span>
 
                 <button
@@ -166,55 +172,55 @@ export const PitchVideoModal: React.FC = () => {
             {/* Pitch Chapters & Key Takeaways */}
             <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
               <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-bold block">
-                Executive Pitch Agenda &amp; Timestamps:
+                System Highlights Covered in This Walkthrough:
               </span>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 font-mono text-xs">
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-3">
                   <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold block">
-                    00:00 - 00:15
+                    STAGE 01
                   </span>
                   <strong className="text-slate-900 dark:text-white block mt-0.5 font-sans">
-                    Background &amp; Pedigree
+                    Document Ingestion
                   </strong>
                   <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 font-sans">
-                    B.Tech AI &amp; DS (CGPA 8.53), AI Intern at Chargebee, author of 4 PyPI packages.
+                    Token-aware chunking and multi-tenant indexing into pgvector + BM25.
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-3">
                   <span className="text-[10px] text-violet-600 dark:text-violet-400 font-bold block">
-                    00:15 - 00:35
+                    STAGE 02
                   </span>
                   <strong className="text-slate-900 dark:text-white block mt-0.5 font-sans">
-                    AI Security Firewalls
+                    Hybrid RRF Retrieval
                   </strong>
                   <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 font-sans">
-                    Why in-process prompt defense runs in ~0.02ms with zero external cloud API latency.
+                    pgvector HNSW + BM25 lexical fusion &amp; cross-encoder reranking (~24.5ms).
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-3">
                   <span className="text-[10px] text-cyan-600 dark:text-cyan-400 font-bold block">
-                    00:35 - 00:50
+                    STAGE 03
                   </span>
                   <strong className="text-slate-900 dark:text-white block mt-0.5 font-sans">
-                    Hybrid RAG (NexaRAG)
+                    NeMo Guardrails Gate
                   </strong>
                   <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 font-sans">
-                    pgvector HNSW + BM25 lexical ranking via Reciprocal Rank Fusion &amp; cross-encoders.
+                    Prompt-injection defense &amp; 7-tier 6,000-token context fusion.
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-3">
                   <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block">
-                    00:50 - 01:00
+                    STAGE 04
                   </span>
                   <strong className="text-slate-900 dark:text-white block mt-0.5 font-sans">
-                    Target Roles &amp; Availability
+                    Citation-Grounded SSE
                   </strong>
                   <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 font-sans">
-                    AI Systems Engineer, Applied ML · Open to Bangalore, NCR, Remote worldwide.
+                    Streaming answers backed by 321 passing automated tests &amp; 5 PyPI tools.
                   </p>
                 </div>
               </div>

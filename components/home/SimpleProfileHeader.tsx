@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
@@ -14,6 +14,8 @@ import {
   ArrowRight,
   Sparkles,
   ChevronDown,
+  Copy,
+  Check,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { PROFILE_LINKS } from "@/lib/links";
@@ -21,6 +23,19 @@ import { openResumeModal, openRecruiterModal, openPitchModal } from "@/lib/recru
 import { playClickSound } from "@/lib/sound";
 
 export const SimpleProfileHeader: React.FC = () => {
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE_LINKS.email);
+      playClickSound();
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      // fallback
+    }
+  };
+
   return (
     <section id="profile" className="relative pt-8 pb-14 sm:pt-12 sm:pb-20 border-b border-slate-200/80 dark:border-slate-800/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
@@ -37,7 +52,7 @@ export const SimpleProfileHeader: React.FC = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span>Available for Full-Time &amp; Co-Op (2026/27)</span>
+              <span>Available for Immediate &amp; 2027 Roles</span>
             </div>
 
             <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 dark:border-indigo-800 bg-indigo-50/80 dark:bg-indigo-950/60 px-3 py-1 text-xs font-mono text-indigo-800 dark:text-indigo-300 font-semibold shadow-2xs">
@@ -74,7 +89,7 @@ export const SimpleProfileHeader: React.FC = () => {
                 </a>
               </div>
               <p className="text-base sm:text-lg font-sans font-bold text-indigo-700 dark:text-indigo-400">
-                AI &amp; ML Systems Engineer
+                AI Systems Engineer
               </p>
               <p className="text-sm font-sans text-slate-700 dark:text-slate-300 max-w-2xl leading-relaxed font-medium">
                 Architecting production-grade AI systems, hybrid RAG with pgvector &amp; BM25, and in-process LLM security firewalls. Final-year B.Tech in Artificial Intelligence &amp; Data Science at Prathyusha Engineering College with an 8.53 CGPA.
@@ -110,7 +125,7 @@ export const SimpleProfileHeader: React.FC = () => {
                 <span>Open Source</span>
               </div>
               <p className="text-xs font-sans font-bold text-slate-900 dark:text-white">
-                4 PyPI Packages · 1.8k+ DLs
+                5 PyPI Packages · 1.8k+ DLs
               </p>
             </div>
 
@@ -148,7 +163,7 @@ export const SimpleProfileHeader: React.FC = () => {
               className="inline-flex h-10 items-center gap-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/90 dark:bg-indigo-950/70 px-4 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 transition-all cursor-pointer shadow-2xs active:scale-95"
             >
               <Play className="h-3.5 w-3.5 fill-indigo-600 dark:fill-indigo-400 text-indigo-600 dark:text-indigo-400" />
-              <span>60s Video Pitch</span>
+              <span>System Video Demo</span>
             </button>
 
             <button
@@ -185,9 +200,30 @@ export const SimpleProfileHeader: React.FC = () => {
                 <LinkedinIcon className="h-4 w-4" />
               </a>
 
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label={`Copy email address ${PROFILE_LINKS.email}`}
+                title={`Copy ${PROFILE_LINKS.email}`}
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 text-xs font-mono font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 transition-all shadow-2xs active:scale-95 cursor-pointer"
+              >
+                {emailCopied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                    <span className="text-emerald-700 dark:text-emerald-400">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    <span className="hidden md:inline">Copy Email</span>
+                  </>
+                )}
+              </button>
+
               <a
                 href={`mailto:${PROFILE_LINKS.email}`}
                 aria-label="Email Livesh L"
+                title={`Open email app (${PROFILE_LINKS.email})`}
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 transition-all shadow-2xs hover:scale-105 active:scale-95"
               >
                 <Mail className="h-4 w-4" />

@@ -28,7 +28,7 @@ export default function HomePage() {
       {/* 4. Flagship Projects Section as Cards (NexaRAG, Sentinel AI, Venipuncture VR, AI Visual Memory) */}
       <SimpleProjectCards />
 
-      {/* 5. Python Package Section as Cards (llmfirewall-core, aireliability, aegis-resilience, logicfalcon) */}
+      {/* 5. Python Package Section as Cards (llmfirewall-core, aireliability, aegis-resilience, logicfalcon, robust-adapt) */}
       <SimplePackageCards />
 
       {/* 6. Contact & Direct Interview Scheduling */}

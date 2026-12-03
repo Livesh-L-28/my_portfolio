@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
                 >
                   <span>Published PyPI Packages</span>
                   <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-bold">
-                    3
+                    5
                   </span>
                 </Link>
               </li>
@@ -70,7 +70,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  href="/#skills"
+                  href="/skills"
                   className="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                 >
                   Engineering Stack
@@ -78,7 +78,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  href="/#about"
+                  href="/about"
                   className="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                 >
                   About Background

@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Calendar, MapPin, Briefcase, CheckCircle2, Building } from "lucide-react";
+import { Calendar, MapPin, Briefcase, CheckCircle2, Building, ArrowRight } from "lucide-react";
 import { EXPERIENCES } from "@/data/experience";
 
 export const SimpleExperienceCards: React.FC = () => {
@@ -11,23 +12,33 @@ export const SimpleExperienceCards: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mb-10 max-w-2xl"
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 text-xs font-mono text-amber-800 dark:text-amber-300 mb-3 shadow-xs font-semibold">
-            <span>02</span>
-            <span className="text-amber-500 dark:text-amber-600">{"//"}</span>
-            <span>Commercial Industry Internships</span>
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 text-xs font-mono text-amber-800 dark:text-amber-300 mb-3 shadow-xs font-semibold">
+              <span>02</span>
+              <span className="text-amber-500 dark:text-amber-600">{"//"}</span>
+              <span>Commercial Industry Internships</span>
+            </div>
+            <h2 className="font-sans text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Work Experience
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 font-sans leading-relaxed font-medium">
+              Software engineering, machine learning pipelines, and spatial client systems built across 4 industry internships.
+            </p>
           </div>
-          <h2 className="font-sans text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Work Experience
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 font-sans leading-relaxed font-medium">
-            Software engineering, machine learning pipelines, and spatial client systems built across 4 industry internships.
-          </p>
+
+          <Link
+            href="/experience"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:border-amber-400 hover:text-amber-700 dark:hover:text-amber-400 shadow-2xs transition-all hover:translate-x-0.5 self-start sm:self-auto shrink-0"
+          >
+            <span>Full Timeline</span>
+            <ArrowRight className="h-3.5 w-3.5 text-amber-500" />
+          </Link>
         </motion.div>
 
         {/* Experience Cards Grid */}
@@ -35,15 +46,14 @@ export const SimpleExperienceCards: React.FC = () => {
           {EXPERIENCES.map((exp, index) => (
             <motion.div
               key={exp.id}
-              initial={{ opacity: 0, y: 36, scale: 0.98 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.15 }}
-              whileHover={{ y: -6, transition: { duration: 0.2 } }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
               transition={{
-                type: "spring",
-                stiffness: 110,
-                damping: 18,
-                delay: index * 0.08,
+                duration: 0.4,
+                delay: index * 0.05,
+                ease: "easeOut",
               }}
               className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-200 group hover:border-amber-300 dark:hover:border-amber-700/60 relative overflow-hidden"
             >

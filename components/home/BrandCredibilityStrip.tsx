@@ -50,8 +50,8 @@ const BRANDS: BrandItem[] = [
     id: "pypi",
     name: "Official PyPI Author",
     category: "Open Source",
-    roleOrHonor: "4 Published Python Distributions",
-    metric: "1,392 Automated Tests",
+    roleOrHonor: "5 Published Python Distributions",
+    metric: "1,735 Automated Tests",
     badgeColor: "text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200 dark:border-indigo-800",
   },
   {
@@ -74,8 +74,8 @@ export const BrandCredibilityStrip: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
+          viewport={{ once: true, margin: "-20px" }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
           className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs"
         >
           {/* Header Title */}
@@ -100,8 +100,8 @@ export const BrandCredibilityStrip: React.FC = () => {
                 key={brand.id}
                 initial={{ opacity: 0, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.3 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                viewport={{ once: true, margin: "-20px" }}
+                transition={{ duration: 0.3, delay: idx * 0.04 }}
                 className="group inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 px-3 py-1.5 shadow-2xs transition-all hover:border-indigo-400 dark:hover:border-indigo-600 hover:shadow-xs"
               >
                 <div className="flex items-center gap-1.5">

@@ -22,6 +22,7 @@ interface PackageCardItem {
   version: string;
   testsCount: number;
   benchmark: string;
+  pythonReq?: string;
   badgeVersionColor: string;
   pypiUrl: string;
   githubUrl: string;
@@ -40,7 +41,7 @@ const PACKAGES: PackageCardItem[] = [
     distName: "llmfirewall-core",
     displayName: "LLMFirewall Core",
     category: "In-Process Security",
-    version: "v1.1.0",
+    version: "v1.4.0",
     testsCount: 608,
     benchmark: "<0.02ms Latency · Zero-Network",
     badgeVersionColor: "8b5cf6",
@@ -132,12 +133,12 @@ print(f"Incident Resolved: {report.status} | RTO: {report.recovery_time_s}s")`,
     distName: "logicfalcon",
     displayName: "LogicFalcon",
     category: "Agent Orchestration",
-    version: "v0.1.2",
+    version: "v0.1.5",
     testsCount: 180,
     benchmark: "Model Context Protocol (MCP)",
     badgeVersionColor: "0d9488",
     pypiUrl: "https://pypi.org/project/logicfalcon/",
-    githubUrl: "https://github.com/Livesh-L-28/AI_Agent_CV",
+    githubUrl: "https://github.com/Livesh-L-28/logicfalcon",
     statsUrl: "https://pypistats.org/packages/logicfalcon",
     summary:
       "Dynamic agent workflow orchestration and logical branching engine with Model Context Protocol (MCP) server.",
@@ -155,6 +156,47 @@ engine = WorkflowEngine(policy=BranchPolicy.FAIL_SAFE)
 # Execute dynamic workflow with fallback branches
 outcome = engine.execute(pipeline="doc_intelligence", input_data={"tenant": "prod"})
 print(f"Execution Route: {outcome.route} (Confidence: {outcome.confidence:.2f})")`,
+    },
+  },
+  {
+    id: "robust-adapt",
+    distName: "robust-adapt",
+    displayName: "ROBUST-ADAPT",
+    category: "Adaptive Streaming ML",
+    version: "v1.0.0",
+    testsCount: 343,
+    benchmark: "73.4% Optimizer RAM Reduction",
+    pythonReq: "Python >= 3.10",
+    badgeVersionColor: "f59e0b",
+    pypiUrl: "https://pypi.org/project/robust-adapt/",
+    githubUrl: "https://github.com/Livesh-L-28/robust-adapt",
+    statsUrl: "https://pypistats.org/packages/robust-adapt",
+    summary:
+      "CPU-first streaming ML library uniting concept drift detection, noise-robust losses, 8-bit LowMemoryAdamW, and 100:1 minority intelligence.",
+    features: [
+      "8-bit block-quantized LowMemoryAdamW (2.125 B/param, 73.4% RAM savings)",
+      "5-state ULC arbitration separating true concept drift from transient noise bursts",
+    ],
+    codeSnippet: {
+      filename: "streaming_drift_adapt.py",
+      code: `import numpy as np
+from robust_adapt import AdaptiveClassifier, ReliabilityWeightedADWIN
+
+# Adaptive streaming classifier for non-stationary, noisy streams
+clf = AdaptiveClassifier(n_features=4, n_classes=2, grace_period=50, random_state=42)
+detector = ReliabilityWeightedADWIN(delta=0.002)
+
+rng = np.random.default_rng(42)
+X_stream = np.vstack([rng.normal(-2.0, 0.5, (200, 4)), rng.normal(2.0, 0.5, (200, 4))])
+y_stream = np.concatenate([np.zeros(200, dtype=int), np.ones(200, dtype=int)])
+
+for i in range(len(X_stream)):
+    x_t, y_t = X_stream[i : i + 1], y_stream[i : i + 1]
+    if clf.samples_seen_ > 0:
+        pred = clf.predict(x_t)
+        if detector.update(float(pred[0] != y_t[0]), reliability=1.0):
+            print(f"Drift detected at step {i}")
+    clf.partial_fit(x_t, y_t)`,
     },
   },
 ];
@@ -192,10 +234,10 @@ export const SimplePackageCards: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10"
         >
           <div className="max-w-2xl">
@@ -208,7 +250,7 @@ export const SimplePackageCards: React.FC = () => {
               Open-Source Packages
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 font-sans leading-relaxed font-medium">
-              4 official Python libraries published on the Python Package Index (PyPI) with 1,800+ total downloads and 1,392 deterministic tests.
+              5 official Python libraries published on the Python Package Index (PyPI) with 1,800+ total downloads and 1,735 deterministic tests.
             </p>
           </div>
 
@@ -224,27 +266,27 @@ export const SimplePackageCards: React.FC = () => {
           </a>
         </motion.div>
 
-        {/* 4 Package Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        {/* 5 Package Cards Grid: 3-over-2 balanced bento layout on desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 mb-8">
           {PACKAGES.map((pkg, index) => {
             const isSelected = selectedPackageId === pkg.id;
             const isCopied = copiedId === pkg.id;
+            const colSpanClass = index < 3 ? "lg:col-span-2" : "lg:col-span-3";
 
             return (
               <motion.div
                 key={pkg.id}
-                initial={{ opacity: 0, y: 30, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: false, amount: 0.15 }}
-                whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                whileHover={{ y: -4, transition: { duration: 0.2 } }}
                 transition={{
-                  type: "spring",
-                  stiffness: 120,
-                  damping: 18,
-                  delay: index * 0.06,
+                  duration: 0.35,
+                  delay: index * 0.04,
+                  ease: "easeOut",
                 }}
                 onClick={() => handleSelectPackage(pkg.id)}
-                className={`rounded-2xl border p-4.5 flex flex-col justify-between transition-all duration-200 cursor-pointer shadow-xs ${
+                className={`rounded-2xl border p-4.5 flex flex-col justify-between transition-all duration-200 cursor-pointer shadow-xs ${colSpanClass} ${
                   isSelected
                     ? "border-indigo-500 dark:border-indigo-400 bg-indigo-50/40 dark:bg-indigo-950/30 ring-2 ring-indigo-500/20 shadow-md scale-[1.01]"
                     : "border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md"
@@ -343,10 +385,10 @@ export const SimplePackageCards: React.FC = () => {
 
         {/* Interactive Quick-Start Python Snippet Terminal */}
         <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.99 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
           className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 p-5 sm:p-6 shadow-sm"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 dark:border-slate-800 pb-4 mb-4">
@@ -358,7 +400,7 @@ export const SimplePackageCards: React.FC = () => {
                 </h4>
               </div>
               <p className="text-xs font-mono text-slate-500 mt-0.5">
-                {activePackage.benchmark} · Python &gt;= 3.9 · Universal Wheel
+                {activePackage.benchmark} · {activePackage.pythonReq || "Python >= 3.9"} · Universal Wheel
               </p>
             </div>
 

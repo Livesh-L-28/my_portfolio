@@ -45,7 +45,7 @@ export const Hero: React.FC = () => {
             </span>
             <span className="text-slate-400 dark:text-slate-600 font-bold">•</span>
             <span className="text-slate-700 dark:text-slate-300 font-medium">
-              1,392 Tests Passing
+              1,735 Tests Passing
             </span>
             <span className="text-slate-400 dark:text-slate-600 font-bold">•</span>
             <span className="text-indigo-700 dark:text-indigo-300 font-bold inline-flex items-center gap-1">

@@ -1,6 +1,6 @@
 export const PROFILE_LINKS = {
   name: "Livesh L",
-  role: "AI Developer · LLM Applications & Security",
+  role: "AI Systems Engineer",
   email: "liveshjaidj@gmail.com",
   phone: "+91 9345406612",
   github: "https://github.com/Livesh-L-28",

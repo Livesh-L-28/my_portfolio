@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Livesh L — AI Developer | LLM Systems & AI Security";
+export const alt = "Livesh L — AI Systems Engineer | LLM Systems & AI Security";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -85,7 +85,7 @@ export default function Image() {
                 Livesh L
               </span>
               <span style={{ fontSize: "12px", color: "#94a3b8", fontFamily: "monospace" }}>
-                AI Systems Engineer · Available 2026/2027
+                AI Systems Engineer · Immediate &amp; 2027 Roles
               </span>
             </div>
           </div>
@@ -105,7 +105,7 @@ export default function Image() {
               fontWeight: 700,
             }}
           >
-            PEC · CGPA 8.53 / 10 · 1,392 Tests Passing
+            PEC · CGPA 8.53 / 10 · 1,735 Tests Passing
           </div>
         </div>
 
@@ -140,7 +140,7 @@ export default function Image() {
               fontWeight: 500,
             }}
           >
-            Production LLM Applications · Hybrid RAG (pgvector + BM25) · In-Process Security Firewalls · 4 Published PyPI Packages
+            Production LLM Applications · Hybrid RAG (pgvector + BM25) · In-Process Security Firewalls · 5 Published PyPI Packages
           </div>
         </div>
 

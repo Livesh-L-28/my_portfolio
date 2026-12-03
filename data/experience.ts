@@ -33,7 +33,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: "XARC",
     role: "XR Developer",
     period: "May 2026 – Aug 2026",
-    location: "Remote / Hybrid",
+    location: "Remote / Hybrid (Concurrent)",
     type: "Internship",
     badgeColor: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
     summary:

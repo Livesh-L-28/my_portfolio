@@ -135,6 +135,8 @@ export function getProject3DType(slug: string): Project3DType {
       return 'llmfirewall';
     case 'aireliability':
     case 'aireliability-testing':
+    case 'robust-adapt':
+    case 'robust_adapt':
       return 'aireliability';
     case 'aegis-framework':
     case 'aegis':
@@ -150,6 +152,8 @@ export function getProject3DType(slug: string): Project3DType {
     case 'ai-skill-assistance':
     case 'lms-system':
     case 'lms_system':
+    case 'texvibe-gst-billing':
+    case 'texvibe':
       return 'skillascend';
     case 'ai-visual-memory':
     case 'visualmemory':

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, FileDown, Mail, Search, Moon, Sun, Volume2, VolumeX, Briefcase } from "lucide-react";
 import { ProfileAvatar } from "@/components/ui/ProfileAvatar";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
@@ -11,16 +12,16 @@ import { useSoundEnabled, toggleSound, playThemeSwitchSound, playClickSound } fr
 import { openRecruiterModal, openResumeModal } from "@/lib/recruiter";
 
 const NAV_LINKS = [
-  { label: "Projects", href: "/#projects", id: "projects" },
-  { label: "Packages", href: "/#packages", id: "packages" },
-  { label: "Odyssey", href: "/#odyssey", id: "odyssey" },
-  { label: "Experience", href: "/#experience", id: "experience" },
-  { label: "Skills", href: "/#skills", id: "skills" },
-  { label: "About", href: "/#about", id: "about" },
-  { label: "Contact", href: "/#contact", id: "contact" },
+  { label: "Projects", href: "/#projects", id: "projects", route: "/projects" },
+  { label: "Experience", href: "/#experience", id: "experience", route: "/experience" },
+  { label: "Packages", href: "/#packages", id: "packages", route: "/packages" },
+  { label: "Skills", href: "/skills", id: "skills", route: "/skills" },
+  { label: "About", href: "/about", id: "about", route: "/about" },
+  { label: "Contact", href: "/#contact", id: "contact", route: "/contact" },
 ];
 
 export const Navbar: React.FC = () => {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
@@ -28,9 +29,14 @@ export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    const sections = ["projects", "packages", "odyssey", "experience", "skills", "about", "contact"];
+    const sections = ["projects", "experience", "packages", "contact"];
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+
+      if (pathname !== "/") {
+        setActiveSection("");
+        return;
+      }
 
       const scrollPos = window.scrollY + 140;
       for (const sec of sections) {
@@ -53,7 +59,7 @@ export const Navbar: React.FC = () => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [pathname]);
 
   // Close mobile menu on Escape key press
   useEffect(() => {
@@ -141,7 +147,9 @@ export const Navbar: React.FC = () => {
           aria-label="Main Navigation"
         >
           {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.id;
+            const isActive =
+              (pathname === "/" && activeSection === link.id) ||
+              (pathname !== "/" && pathname.startsWith(link.route));
             return (
               <Link
                 key={link.label}
@@ -320,7 +328,9 @@ export const Navbar: React.FC = () => {
 
             {/* Navigation Links */}
             {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.id;
+              const isActive =
+                (pathname === "/" && activeSection === link.id) ||
+                (pathname !== "/" && pathname.startsWith(link.route));
               return (
                 <Link
                   key={link.label}

@@ -238,7 +238,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 className="inline-flex h-7 items-center gap-1 rounded-md border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 px-2 text-xs font-medium text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 transition-all active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
               >
                 <ExternalLink className="h-3 w-3" />
-                <span>Live</span>
+                <span>{project.links.liveUrl.includes("/releases/") ? "Setup" : "Live"}</span>
               </a>
             )}
 
@@ -530,7 +530,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 </a>
               )}
 
-              {/* Live App */}
+              {/* Live App / Release */}
               {project.links.liveUrl && !project.links.liveUrl.includes("drive.google.com") && (
                 <a
                   href={project.links.liveUrl}
@@ -540,7 +540,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 px-3.5 text-xs font-sans font-semibold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900 transition-all shadow-2xs hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
-                  <span>Live App</span>
+                  <span>{project.links.liveUrl.includes("/releases/") ? "Installer (.exe)" : "Live App"}</span>
                 </a>
               )}
 

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { CapabilityMap } from "@/components/home/CapabilityMap";
+import { SKILL_CATEGORIES } from "@/data/skills";
 import { Cpu, ShieldCheck, Activity, Layers } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -69,7 +70,9 @@ export default function SkillsPage() {
               <div className="h-5 w-5 rounded-md bg-sky-50 dark:bg-sky-950 border border-sky-200 dark:border-sky-800 flex items-center justify-center">
                 <Layers className="h-3 w-3 text-sky-600 dark:text-sky-400" />
               </div>
-              <span className="text-slate-950 dark:text-white font-bold">28 Verified Skills</span>
+              <span className="text-slate-950 dark:text-white font-bold">
+                {SKILL_CATEGORIES.reduce((sum, cat) => sum + cat.skills.length, 0)} Verified Skills
+              </span>
             </span>
           </div>
         </div>

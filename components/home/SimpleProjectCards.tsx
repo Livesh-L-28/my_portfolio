@@ -22,6 +22,7 @@ interface ProjectItem {
   slug: string;
   title: string;
   category: string;
+  filterGroup: "llm-security" | "ml-fintech" | "vr-vision" | "fullstack-erp";
   badgeMetric: string;
   thumbnail: string;
   tagline: string;
@@ -40,6 +41,7 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
     slug: "nexarag",
     title: "NexaRAG — Enterprise Hybrid RAG",
     category: "LLM & Hybrid RAG",
+    filterGroup: "llm-security",
     badgeMetric: "⚡ ~24.5ms Latency · 321 Tests",
     thumbnail: "/images/projects/nexarag.jpg",
     tagline:
@@ -54,27 +56,11 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
     simulatorUrl: "/projects/nexarag#sandbox",
   },
   {
-    id: "lms-system",
-    slug: "lms-system",
-    title: "LMS System — Enterprise Platform",
-    category: "Full Stack & Cloud",
-    badgeMetric: "🌐 Live Staging · 52 API Routes",
-    thumbnail: "/images/projects/lmssystem.jpg",
-    tagline:
-      "Enterprise Learning Management System with W3C geofenced attendance, zero-trust in-memory antivirus task verification, and split-pane grading.",
-    keyPoints: [
-      "Physical campus integrity (<= 100m) with W3C coordinates and Wi-Fi CIDR checks",
-      "Zero-trust in-memory antivirus magic-byte scanner preventing binary code execution",
-    ],
-    technologies: ["Next.js 16", "React 19", "MongoDB", "Prisma", "Docker", "AWS S3"],
-    githubUrl: "https://github.com/Livesh-L-28/LMS_System",
-    liveUrl: "https://arvr-academy-staging.onrender.com",
-  },
-  {
     id: "sentinel-ai",
     slug: "sentinel-ai",
     title: "Sentinel AI — Autonomous Guardrail Gateway",
     category: "AI Security & Vision",
+    filterGroup: "llm-security",
     badgeMetric: "🛡️ <0.05ms Latency · 99.4% Accuracy",
     thumbnail: "/images/projects/sentinel.jpg",
     tagline:
@@ -85,15 +71,33 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
     ],
     technologies: ["FastAPI", "YOLOv8", "Redis", "Python", "Docker", "PyTorch"],
     githubUrl: "https://github.com/Livesh-L-28/AI_Agent_CV",
-    demoVideoUrl: "/videos/leviathan_demo.mp4",
     liveUrl: "https://sentinel-ai-5uz2.onrender.com",
     simulatorUrl: "/projects/sentinel-ai#security-sandbox",
+  },
+  {
+    id: "leviathan",
+    slug: "leviathan",
+    title: "Leviathan — Sustainability & Audit Platform",
+    category: "Sustainability & NLP",
+    filterGroup: "ml-fintech",
+    badgeMetric: "🌱 R² = 0.88 · Built at Chargebee",
+    thumbnail: "/images/projects/leviathan.jpg",
+    tagline:
+      "Scikit-learn ensemble and Gemini reasoning to predict product carbon footprints and audit corporate greenwashing against ISO 14021.",
+    keyPoints: [
+      "Trained 0.88 R² ensemble regression model on product attribute datasets",
+      "Automated ISO 14021 greenwashing audit with TF-IDF and Gemini semantic reasoning",
+    ],
+    technologies: ["scikit-learn", "Gemini API", "TF-IDF", "Python", "REST APIs"],
+    githubUrl: "https://github.com/Livesh-L-28/Leviathan",
+    demoVideoUrl: "/videos/leviathan_demo.mp4",
   },
   {
     id: "venipuncture-vr",
     slug: "venipuncture-vr",
     title: "Venipuncture VR — Clinical Simulation",
     category: "Clinical VR & Vision",
+    filterGroup: "vr-vision",
     badgeMetric: "🥽 Unity OpenXR · Published Paper",
     thumbnail: "/images/projects/venipuncture.jpg",
     tagline:
@@ -111,6 +115,7 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
     slug: "banksight",
     title: "BankSight — Banking Intelligence & Churn AI",
     category: "FinTech & Enterprise ML",
+    filterGroup: "ml-fintech",
     badgeMetric: "📊 60–90d Churn Lead · 31 Tests",
     thumbnail: "/images/projects/banksight.jpg",
     tagline:
@@ -123,28 +128,12 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
     githubUrl: "https://github.com/Livesh-L-28/banksight",
   },
   {
-    id: "leviathan",
-    slug: "leviathan",
-    title: "Leviathan — Sustainability & Audit Platform",
-    category: "Sustainability & NLP",
-    badgeMetric: "🌱 R² = 0.88 · Built at Chargebee",
-    thumbnail: "/images/projects/leviathan.jpg",
-    tagline:
-      "Scikit-learn ensemble and Gemini reasoning to predict product carbon footprints and audit corporate greenwashing against ISO 14021.",
-    keyPoints: [
-      "Trained 0.88 R² ensemble regression model on product attribute datasets",
-      "Automated ISO 14021 greenwashing audit with TF-IDF and Gemini semantic reasoning",
-    ],
-    technologies: ["scikit-learn", "Gemini API", "TF-IDF", "Python", "REST APIs"],
-    githubUrl: "https://github.com/Livesh-L-28/Leviathan",
-    demoVideoUrl: "/videos/leviathan_demo.mp4",
-  },
-  {
     id: "ai-visual-memory",
     slug: "ai-visual-memory",
     title: "AI Visual Memory & Spatial Tracking",
     category: "Computer Vision & ML",
-    badgeMetric: "🧠 30–50ms Re-ID · Live on Render",
+    filterGroup: "vr-vision",
+    badgeMetric: "🧠 30–50ms Re-ID · Live Staging",
     thumbnail: "/images/projects/visualmemory.jpg",
     tagline:
       "Persistent visual memory bank pairing YOLOv11 and ByteTrack with CLIP embeddings and FAISS for natural language video retrieval.",
@@ -156,16 +145,50 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
     githubUrl: "https://github.com/Livesh-L-28/AI-Visual-Memory-System",
     liveUrl: "https://ai-visual-memory-system.onrender.com",
   },
+  {
+    id: "lms-system",
+    slug: "lms-system",
+    title: "LMS System — Enterprise Platform",
+    category: "Full Stack & Cloud",
+    filterGroup: "fullstack-erp",
+    badgeMetric: "🌐 Live Staging · 52 API Routes",
+    thumbnail: "/images/projects/lmssystem.jpg",
+    tagline:
+      "Enterprise Learning Management System with W3C geofenced attendance, zero-trust in-memory antivirus task verification, and split-pane grading.",
+    keyPoints: [
+      "Physical campus integrity (<= 100m) with W3C coordinates and Wi-Fi CIDR checks",
+      "Zero-trust in-memory antivirus magic-byte scanner preventing binary code execution",
+    ],
+    technologies: ["Next.js 16", "React 19", "MongoDB", "Prisma", "Docker", "AWS S3"],
+    githubUrl: "https://github.com/Livesh-L-28/LMS_System",
+    liveUrl: "https://arvr-academy-staging.onrender.com",
+  },
+  {
+    id: "texvibe-gst-billing",
+    slug: "texvibe-gst-billing",
+    title: "TexVibe — GST Billing & ERP System",
+    category: "Desktop ERP & FinTech",
+    filterGroup: "fullstack-erp",
+    badgeMetric: "📦 Offline Installer · C# .NET 8 WPF",
+    thumbnail: "/images/projects/texvibe.jpg",
+    tagline:
+      "Enterprise offline multi-company GST billing software built with WPF, .NET 8, EF Core SQLite, and QuestPDF vector invoicing.",
+    keyPoints: [
+      "Multi-company dual terminal architecture (Admin & Cashier) with role-based access control",
+      "Automated Intra/Inter-state GST split (CGST/SGST/IGST) and QuestPDF vector invoice engine",
+    ],
+    technologies: ["C# 12", ".NET 8", "WPF / XAML", "EF Core", "SQLite", "QuestPDF", "Inno Setup"],
+    githubUrl: "https://github.com/Livesh-L-28/TexVibe-GST-Billing",
+    liveUrl: "https://github.com/Livesh-L-28/TexVibe-GST-Billing/releases/tag/v1.0.0",
+  },
 ];
 
 const CATEGORY_TABS = [
-  { id: "all", label: "All Projects (7)" },
-  { id: "LLM & Hybrid RAG", label: "⚡ Hybrid RAG" },
-  { id: "Full Stack & Cloud", label: "🎓 Full-Stack LMS" },
-  { id: "AI Security & Vision", label: "🛡️ Security & Guardrails" },
-  { id: "Clinical VR & Vision", label: "🥽 Clinical VR" },
-  { id: "FinTech & Enterprise ML", label: "📊 FinTech & ML" },
-  { id: "Sustainability & NLP", label: "🌱 Sustainability (Chargebee)" },
+  { id: "all", label: "All Featured (8)" },
+  { id: "llm-security", label: "⚡ LLM, RAG & Security (2)" },
+  { id: "ml-fintech", label: "📊 Applied ML & FinTech (2)" },
+  { id: "vr-vision", label: "🥽 Clinical VR & Vision (2)" },
+  { id: "fullstack-erp", label: "🏗️ Full-Stack & ERP (2)" },
 ];
 
 export const SimpleProjectCards: React.FC = () => {
@@ -184,17 +207,17 @@ export const SimpleProjectCards: React.FC = () => {
   const filteredProjects =
     selectedCategory === "all"
       ? FEATURED_SYSTEMS
-      : FEATURED_SYSTEMS.filter((p) => p.category === selectedCategory);
+      : FEATURED_SYSTEMS.filter((p) => p.filterGroup === selectedCategory);
 
   return (
     <section id="projects" className="relative py-16 sm:py-24 border-b border-slate-200/80 dark:border-slate-800/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"
         >
           <div>
@@ -207,7 +230,7 @@ export const SimpleProjectCards: React.FC = () => {
               Featured Projects
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 font-sans leading-relaxed font-medium max-w-xl">
-              Curated production systems from <a href="https://github.com/Livesh-L-28" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">@Livesh-L-28</a> covering Hybrid RAG, Full-Stack LMS, FinTech churn prediction, clinical VR, and in-process LLM security.
+              Curated production systems from <a href="https://github.com/Livesh-L-28" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">@Livesh-L-28</a> covering Hybrid RAG, Full-Stack LMS, offline GST billing ERP, FinTech churn prediction, clinical VR, and in-process LLM security.
             </p>
           </div>
 
@@ -215,7 +238,7 @@ export const SimpleProjectCards: React.FC = () => {
             href="/projects"
             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 shadow-2xs transition-all hover:translate-x-0.5 self-start sm:self-auto shrink-0"
           >
-            <span>All 14 Projects</span>
+            <span>All 16 Projects</span>
             <ArrowRight className="h-3.5 w-3.5 text-indigo-500" />
           </Link>
         </motion.div>
@@ -253,15 +276,14 @@ export const SimpleProjectCards: React.FC = () => {
           {filteredProjects.map((project, index) => (
             <motion.article
               key={project.id}
-              initial={{ opacity: 0, y: 36, scale: 0.98 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.12 }}
-              whileHover={{ y: -6, transition: { duration: 0.2 } }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
               transition={{
-                type: "spring",
-                stiffness: 110,
-                damping: 18,
-                delay: index * 0.07,
+                duration: 0.4,
+                delay: index * 0.05,
+                ease: "easeOut",
               }}
               className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-200 flex flex-col justify-between group hover:border-indigo-300 dark:hover:border-indigo-700/60 relative"
             >
@@ -297,7 +319,7 @@ export const SimpleProjectCards: React.FC = () => {
                     </Link>
                   </h3>
 
-                  <p className="mt-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans leading-relaxed line-clamp-2">
                     {project.tagline}
                   </p>
 
@@ -311,9 +333,9 @@ export const SimpleProjectCards: React.FC = () => {
                     ))}
                   </div>
 
-                  {/* Stack Pills */}
+                  {/* Stack Pills (capped to 4 on homepage for cleaner card height) */}
                   <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                    {project.technologies.map((tech) => (
+                    {project.technologies.slice(0, 4).map((tech) => (
                       <span
                         key={tech}
                         className="rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[11px] font-mono text-slate-700 dark:text-slate-300 font-medium"
@@ -321,15 +343,20 @@ export const SimpleProjectCards: React.FC = () => {
                         {tech}
                       </span>
                     ))}
+                    {project.technologies.length > 4 && (
+                      <span className="rounded-md bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 px-2 py-0.5 text-[11px] font-mono text-slate-500 dark:text-slate-400 font-medium">
+                        +{project.technologies.length - 4}
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
 
               {/* Action Buttons Bar */}
-              <div className="px-5 sm:px-6 py-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5 bg-slate-50/50 dark:bg-slate-900/40">
+              <div className="mt-auto px-5 sm:px-6 py-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5 bg-slate-50/50 dark:bg-slate-900/40">
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-indigo-700 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition-colors"
+                  className="inline-flex h-10 sm:h-8 items-center gap-1.5 text-xs font-sans font-bold text-indigo-700 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition-colors"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   <span>Case Study</span>
@@ -340,7 +367,7 @@ export const SimpleProjectCards: React.FC = () => {
                   {project.simulatorUrl && (
                     <Link
                       href={project.simulatorUrl}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/60 px-2.5 text-[11px] font-mono font-bold text-cyan-800 dark:text-cyan-300 hover:bg-cyan-100 dark:hover:bg-cyan-900/60 transition-all shadow-2xs"
+                      className="inline-flex h-10 sm:h-8 items-center gap-1 rounded-lg border border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/60 px-3 sm:px-2.5 text-[11px] font-mono font-bold text-cyan-800 dark:text-cyan-300 hover:bg-cyan-100 dark:hover:bg-cyan-900/60 transition-all shadow-2xs"
                     >
                       <Cpu className="h-3 w-3" />
                       <span>Simulator</span>
@@ -352,17 +379,28 @@ export const SimpleProjectCards: React.FC = () => {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 text-[11px] font-mono font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-all shadow-2xs"
+                      title={
+                        project.liveUrl.includes("onrender.com")
+                          ? "Hosted on Render (free/staging tier may take ~30s on cold start)"
+                          : undefined
+                      }
+                      className="inline-flex h-10 sm:h-8 items-center gap-1 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 px-3 sm:px-2.5 text-[11px] font-mono font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-all shadow-2xs"
                     >
                       <ExternalLink className="h-3 w-3" />
-                      <span>Live App</span>
+                      <span>
+                        {project.liveUrl.includes("/releases/")
+                          ? "Installer (.exe)"
+                          : project.liveUrl.includes("onrender.com")
+                          ? "Live (Staging)"
+                          : "Live App"}
+                      </span>
                     </a>
                   )}
 
                   {project.isVenipuncture ? (
                     <Link
                       href={`/projects/${project.slug}#demos-gallery`}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/60 px-2.5 text-[11px] font-mono font-bold text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-all shadow-2xs"
+                      className="inline-flex h-10 sm:h-8 items-center gap-1 rounded-lg border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/60 px-3 sm:px-2.5 text-[11px] font-mono font-bold text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-all shadow-2xs"
                     >
                       <Play className="h-3 w-3 fill-sky-700 text-sky-700 dark:fill-sky-400 dark:text-sky-400" />
                       <span>5 VR Demos</span>
@@ -372,7 +410,7 @@ export const SimpleProjectCards: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleOpenVideo(project.demoVideoUrl!, project.title)}
-                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/60 px-2.5 text-[11px] font-mono font-bold text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-all cursor-pointer shadow-2xs"
+                        className="inline-flex h-10 sm:h-8 items-center gap-1 rounded-lg border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/60 px-3 sm:px-2.5 text-[11px] font-mono font-bold text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-all cursor-pointer shadow-2xs"
                       >
                         <Play className="h-3 w-3 fill-sky-700 text-sky-700 dark:fill-sky-400 dark:text-sky-400" />
                         <span>Demo</span>
@@ -385,7 +423,7 @@ export const SimpleProjectCards: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`View ${project.title} on GitHub`}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-all shadow-2xs"
+                    className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-all shadow-2xs"
                   >
                     <GithubIcon className="h-3.5 w-3.5" />
                   </a>
@@ -401,7 +439,7 @@ export const SimpleProjectCards: React.FC = () => {
             href="/projects"
             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-6 py-2.5 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 shadow-2xs transition-all hover:scale-[1.02]"
           >
-            <span>Browse All 12 Engineering Projects in Directory</span>
+            <span>Browse All 16 Engineering Projects in Directory</span>
             <ArrowRight className="h-3.5 w-3.5 text-indigo-500" />
           </Link>
         </div>

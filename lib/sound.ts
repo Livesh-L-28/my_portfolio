@@ -22,8 +22,8 @@ function getAudioContext(): AudioContext | null {
 export function isSoundEnabled(): boolean {
   if (typeof window === "undefined") return false;
   const saved = localStorage.getItem("portfolio-sound-enabled");
-  // Default to true for enhanced feedback, user can mute anytime
-  return saved !== "false";
+  // Default to muted so recruiters are never startled by unexpected audio; user can enable anytime
+  return saved === "true";
 }
 
 export function setSoundEnabled(enabled: boolean): void {
@@ -57,7 +57,7 @@ export function getSoundSnapshot(): boolean {
 }
 
 export function getSoundServerSnapshot(): boolean {
-  return true;
+  return false;
 }
 
 export function useSoundEnabled(): boolean {

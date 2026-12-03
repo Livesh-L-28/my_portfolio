@@ -49,7 +49,7 @@ const PUBLISHED_PACKAGES: PackageSpec[] = [
     importName: "llmfirewall",
     displayName: "LLMFirewall Core",
     category: "In-Process Security",
-    version: "v1.1.0",
+    version: "v1.4.0",
     testsCount: 608,
     benchmark: "<0.02ms Latency · Zero-Network",
     accentBorder: "border-violet-500/30 hover:border-violet-500/70",
@@ -159,14 +159,14 @@ print(f"Remediation Route: {report.action_taken}")`,
     importName: "logicfalcon",
     displayName: "LogicFalcon",
     category: "CLI • SDK • MCP",
-    version: "v0.1.2",
+    version: "v0.1.5",
     testsCount: 180,
     benchmark: "Model Context Protocol (MCP)",
     accentBorder: "border-teal-500/30 hover:border-teal-500/70",
     accentGradient: "from-teal-500/10 to-cyan-500/05",
     badgeVersionColor: "0d9488",
     pypiUrl: "https://pypi.org/project/logicfalcon/",
-    githubUrl: "https://github.com/Livesh-L-28/AI_Agent_CV",
+    githubUrl: "https://github.com/Livesh-L-28/logicfalcon",
     statsUrl: "https://pypistats.org/packages/logicfalcon",
     summary:
       "Dynamic agent workflow orchestration and logical branching engine with Model Context Protocol (MCP) server.",
@@ -187,6 +187,49 @@ engine = WorkflowEngine(policy=BranchPolicy.FAIL_SAFE)
 outcome = engine.execute(pipeline="doc_intelligence", input_data={"tenant": "prod"})
 print(f"Execution Route: {outcome.route} (Confidence: {outcome.confidence:.2f})")
 print(f"Graph Status: {outcome.status}")`,
+    },
+  },
+  {
+    id: "robust-adapt",
+    distName: "robust-adapt",
+    importName: "robust_adapt",
+    displayName: "ROBUST-ADAPT",
+    category: "Adaptive ML • CPU-First",
+    version: "v1.0.0",
+    testsCount: 343,
+    benchmark: "73.4% Optimizer RAM Reduction",
+    accentBorder: "border-amber-500/30 hover:border-amber-500/70",
+    accentGradient: "from-amber-500/10 to-orange-500/05",
+    badgeVersionColor: "f59e0b",
+    pypiUrl: "https://pypi.org/project/robust-adapt/",
+    githubUrl: "https://github.com/Livesh-L-28/robust-adapt",
+    statsUrl: "https://pypistats.org/packages/robust-adapt",
+    summary:
+      "Robust & adaptive streaming ML library with concept drift detection, noise-robust losses, 8-bit LowMemoryAdamW, and 100:1 minority intelligence.",
+    features: [
+      "8-bit block-quantized LowMemoryAdamW (2.125 B/param, 73.4% RAM savings)",
+      "5-state ULC arbitration separating true concept drift from noise bursts",
+      "Tamper-resistant SafeTensors + HMAC-SHA256 zero-pickle checkpointing",
+    ],
+    codeSnippet: {
+      filename: "streaming_drift_adapt.py",
+      language: "python",
+      code: `import numpy as np
+from robust_adapt import AdaptiveClassifier, ReliabilityWeightedADWIN
+
+clf = AdaptiveClassifier(n_features=4, n_classes=2, grace_period=50, random_state=42)
+detector = ReliabilityWeightedADWIN(delta=0.002)
+
+rng = np.random.default_rng(42)
+X_stream = np.vstack([rng.normal(-2.0, 0.5, (200, 4)), rng.normal(2.0, 0.5, (200, 4))])
+y_stream = np.concatenate([np.zeros(200, dtype=int), np.ones(200, dtype=int)])
+
+for i in range(len(X_stream)):
+    x_t, y_t = X_stream[i : i + 1], y_stream[i : i + 1]
+    if clf.samples_seen_ > 0:
+        pred = clf.predict(x_t)
+        detector.update(float(pred[0] != y_t[0]), reliability=1.0)
+    clf.partial_fit(x_t, y_t)`,
     },
   },
 ];
@@ -237,7 +280,7 @@ export const PublishedPackagesSection: React.FC = () => {
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 text-xs font-mono text-indigo-800 dark:text-indigo-300 mb-3 shadow-xs font-semibold">
               <span>04</span>
               <span className="text-indigo-400 dark:text-indigo-600">{"//"}</span>
-              <span>Published Python Distributions · 4 Verified PyPI Packages</span>
+              <span>Published Python Distributions · 5 Verified PyPI Packages</span>
             </div>
             <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
               Open-Source &amp; Published Packages
@@ -284,7 +327,7 @@ export const PublishedPackagesSection: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 font-bold">
               <Package className="h-3.5 w-3.5 text-indigo-500" />
-              <span>4 Public Packages</span>
+              <span>5 Public Packages</span>
             </div>
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 font-bold">
               <Activity className="h-3.5 w-3.5 text-emerald-500" />
@@ -292,13 +335,13 @@ export const PublishedPackagesSection: React.FC = () => {
             </div>
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 font-bold">
               <ShieldCheck className="h-3.5 w-3.5 text-cyan-500" />
-              <span>1,392 Tests Passing</span>
+              <span>1,735 Tests Passing</span>
             </div>
           </div>
         </div>
 
-        {/* 4-Card Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        {/* 5-Card Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
           {PUBLISHED_PACKAGES.map((pkg) => {
             const isSelected = selectedPackageId === pkg.id;
             const isCopied = copiedId === pkg.id;

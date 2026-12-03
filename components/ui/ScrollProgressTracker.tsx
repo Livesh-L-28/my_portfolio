@@ -21,16 +21,24 @@ export const ScrollProgressTracker: React.FC = () => {
   });
 
   const [activeSection, setActiveSection] = useState<string>("profile");
-  const [scrollPercent, setScrollPercent] = useState<number>(0);
   const [hasScrolled, setHasScrolled] = useState<boolean>(false);
+  const percentRef = React.useRef<HTMLSpanElement>(null);
+  const hasScrolledRef = React.useRef<boolean>(false);
 
   useEffect(() => {
+    // Direct DOM write to avoid continuous React re-renders on active scrolling
     const unsubProgress = scrollYProgress.on("change", (v) => {
-      setScrollPercent(Math.round(v * 100));
+      if (percentRef.current) {
+        percentRef.current.textContent = `${Math.round(v * 100)}%`;
+      }
     });
 
     const unsubY = scrollY.on("change", (latest) => {
-      setHasScrolled(latest > 50);
+      const scrolled = latest > 50;
+      if (scrolled !== hasScrolledRef.current) {
+        hasScrolledRef.current = scrolled;
+        setHasScrolled(scrolled);
+      }
     });
 
     return () => {
@@ -39,12 +47,12 @@ export const ScrollProgressTracker: React.FC = () => {
     };
   }, [scrollYProgress, scrollY]);
 
-  // Track active section via IntersectionObserver
+  // Track active section via IntersectionObserver with minimal threshold churn
   useEffect(() => {
     const observerCallback: IntersectionObserverCallback = (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
-          setActiveSection(entry.target.id);
+          setActiveSection((prev) => (prev !== entry.target.id ? entry.target.id : prev));
         }
       });
     };
@@ -80,23 +88,21 @@ export const ScrollProgressTracker: React.FC = () => {
           style={{ scaleX }}
         />
         {/* Glowing Head of the progress line */}
-        <motion.div
-          className="absolute top-0 right-0 h-full w-24 bg-gradient-to-r from-transparent to-white/90 blur-xs"
-          style={{
-            opacity: hasScrolled ? 1 : 0,
-          }}
+        <div
+          className={`absolute top-0 right-0 h-full w-24 bg-gradient-to-r from-transparent to-white/90 blur-xs transition-opacity duration-300 ${
+            hasScrolled ? "opacity-100" : "opacity-0"
+          }`}
         />
       </div>
 
       {/* 2. Floating Section Spy Dock (Desktop / Tablet) */}
-      <motion.aside
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: hasScrolled ? 1 : 0.4, x: 0 }}
-        transition={{ duration: 0.4 }}
+      <aside
         aria-label="Page navigation"
-        className="fixed right-4 sm:right-6 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-end gap-3 pointer-events-auto select-none"
+        className={`fixed right-4 sm:right-6 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-end gap-3 pointer-events-auto select-none transition-opacity duration-300 ${
+          hasScrolled ? "opacity-100" : "opacity-40 hover:opacity-100"
+        }`}
       >
-        <div className="flex flex-col items-end gap-2 p-2 rounded-2xl bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 shadow-lg shadow-black/5">
+        <div className="flex flex-col items-end gap-2 p-2 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 shadow-lg shadow-black/5">
           {SECTIONS.map((sec) => {
             const isActive = activeSection === sec.id;
             return (
@@ -109,7 +115,7 @@ export const ScrollProgressTracker: React.FC = () => {
               >
                 {/* Expanding Tooltip / Label */}
                 <span
-                  className={`font-mono text-[11px] font-bold transition-all duration-300 rounded-md px-2 py-0.5 whitespace-nowrap ${
+                  className={`font-mono text-[11px] font-bold transition-all duration-200 rounded-md px-2 py-0.5 whitespace-nowrap ${
                     isActive
                       ? "opacity-100 translate-x-0 bg-indigo-600 text-white shadow-xs"
                       : "opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800"
@@ -122,14 +128,12 @@ export const ScrollProgressTracker: React.FC = () => {
                 {/* Animated Dot Indicator */}
                 <div className="relative flex items-center justify-center h-4 w-4">
                   {isActive && (
-                    <motion.span
-                      layoutId="activeSectionDot"
-                      className="absolute inset-0 rounded-full bg-indigo-500/30 dark:bg-indigo-400/30 animate-ping"
-                      transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                    <span
+                      className="absolute inset-0 rounded-full bg-indigo-500/25 dark:bg-indigo-400/25 ring-1 ring-indigo-400/50"
                     />
                   )}
                   <div
-                    className={`rounded-full transition-all duration-300 ${
+                    className={`rounded-full transition-all duration-200 ${
                       isActive
                         ? "h-2.5 w-2.5 bg-indigo-600 dark:bg-indigo-400 ring-2 ring-indigo-300 dark:ring-indigo-700 scale-110"
                         : "h-1.5 w-1.5 bg-slate-400 dark:bg-slate-600 group-hover:h-2 group-hover:w-2 group-hover:bg-slate-600 dark:group-hover:bg-slate-400"
@@ -140,14 +144,18 @@ export const ScrollProgressTracker: React.FC = () => {
             );
           })}
 
-          {/* Reading progress percentage */}
+          {/* Reading progress percentage - updated via direct DOM ref */}
           <div className="pt-1 mt-1 border-t border-slate-200/80 dark:border-slate-800/80 w-full flex justify-center">
-            <span className="text-[9px] font-mono font-bold text-slate-600 dark:text-slate-400">
-              {scrollPercent}%
+            <span
+              ref={percentRef}
+              className="text-[9px] font-mono font-bold text-slate-600 dark:text-slate-400"
+            >
+              0%
             </span>
           </div>
         </div>
-      </motion.aside>
+      </aside>
     </>
   );
 };
+

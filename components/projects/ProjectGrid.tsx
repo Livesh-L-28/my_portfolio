@@ -97,6 +97,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
         }
         if (p.id === "llmfirewall-core") return 608;
         if (p.id === "aireliability") return 362;
+        if (p.id === "robust-adapt") return 343;
         if (p.id === "nexarag") return 321;
         if (p.id === "venipuncture-vr") return 120;
         if (p.id === "sentinel-ai" || p.id === "sentinel") return 116;

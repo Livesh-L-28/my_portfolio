@@ -47,7 +47,7 @@ export const RECRUITER_DATA: RecruiterProfile = {
     "Applied Machine Learning Engineer",
     "Backend AI / Python Engineer",
   ],
-  availability: "Available for Full-Time Roles & Co-Op Internships (Immediate / 2026–2027)",
+  availability: "Available for Immediate & 2027 Full-Time / Co-Op Roles",
   workStatus: "Authorized to work in India · Open to global remote & relocation sponsorship",
   location: "Chennai, Tamil Nadu, India",
   relocation: "Open to Relocate (Bangalore, Hyderabad, Pune, Mumbai, NCR, Remote worldwide)",
@@ -91,7 +91,7 @@ export const RECRUITER_DATA: RecruiterProfile = {
   pypiPackages: [
     {
       name: "llmfirewall-core",
-      version: "v1.1.0",
+      version: "v1.4.0",
       summary: "In-process zero-network prompt injection & PII defense firewall (~0.02ms latency).",
     },
     {
@@ -106,13 +106,18 @@ export const RECRUITER_DATA: RecruiterProfile = {
     },
     {
       name: "logicfalcon",
-      version: "v0.1.2",
-      summary: "Dynamic agent workflow orchestration and logical branching engine.",
+      version: "v0.1.5",
+      summary: "AST-based Python code review engine with CLI, SDK, SARIF export & MCP interfaces.",
+    },
+    {
+      name: "robust-adapt",
+      version: "v1.0.0",
+      summary: "CPU-first adaptive streaming ML library with concept drift detection, 8-bit LowMemoryAdamW, and SafeTensors checkpointing.",
     },
   ],
   keyDifferentiators: [
     "Production Systems Mindset: Focuses on latency (<30ms), cost ($0 external cloud gate), and deterministic testing rather than toy wrappers.",
-    "Open Source Author: 4 published Python wheels on PyPI backed by 1,392 automated test assertions.",
+    "Open Source Author: 5 published Python wheels on PyPI backed by 1,735 automated test assertions.",
     "Dual Breadth: Deep backend/AI (PyTorch, pgvector, FastAPI, scikit-learn) paired with modern UI/XR (Next.js 15, Three.js, Unity).",
     "Verified Track Record: Industry internships at Chargebee & XARC, IIT Madras Elite Python certification.",
   ],
@@ -136,7 +141,7 @@ LinkedIn: ${PROFILE_LINKS.linkedin} | GitHub: ${PROFILE_LINKS.github} | PyPI: ${
 ============================================================
 EXECUTIVE SUMMARY
 ============================================================
-AI Developer & Systems Engineer specializing in production-grade LLM applications, hybrid RAG systems (pgvector + BM25 Reciprocal Rank Fusion), in-process AI security firewalls, and deterministic agent reliability testing. Author of 4 published PyPI packages backed by 1,392 automated test assertions. Completed industry AI & software internships at Chargebee and XARC.
+AI Developer & Systems Engineer specializing in production-grade LLM applications, hybrid RAG systems (pgvector + BM25 Reciprocal Rank Fusion), in-process AI security firewalls, and deterministic agent reliability testing. Author of 5 published PyPI packages backed by 1,735 automated test assertions. Completed industry AI & software internships at Chargebee and XARC.
 
 ============================================================
 TARGET ROLES
@@ -163,7 +168,7 @@ WORK EXPERIENCE
    • Developed Greenwashing Inspector using TF-IDF vectorization and Gemini semantic reasoning to audit corporate claims against ISO 14021 standards.
    • Ingested multi-source product catalogs via Open Food Facts and Google Shopping APIs with reproducible validation suites.
 
-2. XR Developer — XARC (May 2026 – Aug 2026 | Remote / Hybrid)
+2. XR Developer — XARC (May 2026 – Aug 2026 | Concurrent Remote / Hybrid)
    • Engineered the XARC Nexus Aggregator desktop client using React, TypeScript, and Electron.
    • Integrated Unity Addressables and AWS S3 for on-demand cloud asset streaming, delta-updates, and SHA-256 cryptographic checksum validation.
 
@@ -176,15 +181,18 @@ WORK EXPERIENCE
 ============================================================
 PUBLISHED OPEN SOURCE PACKAGES (PyPI)
 ============================================================
-• llmfirewall-core (v1.1.0): Zero-network in-process prompt injection defense & PII masking firewall (~0.02ms latency).
+• llmfirewall-core (v1.4.0): Zero-network in-process prompt injection defense & PII masking firewall (~0.02ms latency).
 • aireliability (v1.4.0): Deterministic agent reliability testing framework and CLI for AI execution graphs.
 • aegis-resilience (v0.1.0): Autonomous telemetry isolation and resilient incident root-cause remediation framework.
-• logicfalcon (v0.1.2): Dynamic agent workflow orchestration and logical branching engine.
+• logicfalcon (v0.1.5): AST code review engine with CLI, SDK, SARIF export & MCP server.
+• robust-adapt (v1.0.0): Adaptive streaming ML library with concept drift detection, noise-robust losses, and 8-bit LowMemoryAdamW.
 
 ============================================================
 FLAGSHIP PROJECTS
 ============================================================
 • NexaRAG: Enterprise document intelligence platform with dual-engine hybrid retrieval (pgvector HNSW + BM25 lexical), 7-tier context fusion (RAG+CAG+MAG), NeMo Guardrails, and citation tracking (321 passed tests, ~24.5ms retrieval latency).
+• LMS System: Enterprise Next.js 16 + MongoDB + Prisma platform across 52 API routes with W3C geofenced attendance, in-memory magic-byte antivirus scanning, split-pane grading, and AWS S3/Drive sync.
+• TexVibe GST Billing: Offline multi-company desktop GST billing & ERP software built in C# 12 / .NET 8 WPF, EF Core SQLite, and QuestPDF vector invoicing.
 • SENTINEL AI: Autonomous multi-camera perimeter defense system combining YOLOv8 spatial perception, ByteTrack object tracking, and deterministic spatial incursion gates.
 • Venipuncture VR: OpenXR clinical simulation platform with 16-step procedural protocol, tactile 15°-30° angle tracking, and hybrid Whisper STT + pgvector clinical RAG.
 

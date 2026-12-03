@@ -8,6 +8,7 @@ import {
   Copy,
   Check,
   Mail,
+  ArrowUp,
 } from "lucide-react";
 import { openResumeModal, openRecruiterModal, ATS_PLAIN_TEXT_RESUME } from "@/lib/recruiter";
 import { playClickSound, playSuccessChord } from "@/lib/sound";
@@ -139,6 +140,18 @@ export const FloatingHireDock: React.FC = () => {
               <Mail className="h-3 w-3 text-indigo-500" />
               <span className="hidden sm:inline">Contact</span>
             </a>
+
+            <button
+              type="button"
+              onClick={() => {
+                playClickSound();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              aria-label="Scroll back to top"
+              className="md:hidden inline-flex items-center justify-center h-9 w-9 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-all active:scale-95 cursor-pointer"
+            >
+              <ArrowUp className="h-3.5 w-3.5" />
+            </button>
           </div>
         </motion.div>
       )}

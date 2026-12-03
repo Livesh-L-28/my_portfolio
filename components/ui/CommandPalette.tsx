@@ -62,11 +62,21 @@ function getAICopilotAnswer(query: string): CopilotAnswer {
   if (q.includes("pypi") || q.includes("package") || q.includes("open source") || q.includes("pip")) {
     return {
       title: "Published PyPI Distributions",
-      badge: "Open Source",
+      badge: "Open Source (5 Packages)",
       answer:
-        "Livesh has published 3 production packages on the Python Package Index (PyPI):\n1. llmfirewall-core: In-process prompt injection & PII defense (~0.02ms).\n2. aireliability: Deterministic test framework for AI agents with the airel CLI (362 tests).\n3. aegis-resilience: Autonomous incident root-cause remediation framework.",
+        "Livesh has published 5 production packages on the Python Package Index (PyPI) with 1,735 passing tests:\n1. llmfirewall-core (v1.4.0): In-process prompt injection & PII defense (~0.02ms).\n2. aireliability (v1.4.0): Deterministic test framework for AI agents (362 tests).\n3. aegis-resilience (v0.1.0): Autonomous incident root-cause remediation framework.\n4. logicfalcon (v0.1.5): CLI, SDK & MCP code review intelligence engine.\n5. robust-adapt (v1.0.0): CPU-first adaptive streaming ML & 8-bit LowMemoryAdamW (343 tests).",
       actionUrl: "/#opensource",
       actionLabel: "View Open Source Releases",
+    };
+  }
+  if (q.includes("robust") || q.includes("adapt") || q.includes("drift") || q.includes("streaming") || q.includes("lowmemoryadamw")) {
+    return {
+      title: "ROBUST-ADAPT — Adaptive Streaming ML (PyPI v1.0.0)",
+      badge: "PyPI Package · 343 Tests",
+      answer:
+        "ROBUST-ADAPT (pip install robust-adapt) is a 100% offline, CPU-first streaming ML library uniting concept drift detection (ReliabilityWeightedADWIN), noise-robust losses, 8-bit block-quantized LowMemoryAdamW (73.44% optimizer RAM savings), 5-state ULC drift-vs-noise arbitration, and tamper-proof SafeTensors + HMAC-SHA256 checkpointing.",
+      actionUrl: "/projects/robust-adapt",
+      actionLabel: "Inspect ROBUST-ADAPT Case Study",
     };
   }
   if (q.includes("security") || q.includes("firewall") || q.includes("injection") || q.includes("jailbreak")) {
@@ -89,6 +99,26 @@ function getAICopilotAnswer(query: string): CopilotAnswer {
       actionLabel: "View Venipuncture VR & 5 Demos",
     };
   }
+  if (q.includes("lms") || q.includes("geofence") || q.includes("attendance") || q.includes("arvr") || q.includes("academy")) {
+    return {
+      title: "LMS System — Enterprise Learning & Verification Platform",
+      badge: "Full Stack · Live Staging",
+      answer:
+        "Livesh engineered an enterprise LMS with Next.js 16, React 19, MongoDB Atlas, and Prisma across 52 API routes (69 endpoints). It enforces W3C Haversine geofencing (<= 100m), campus Wi-Fi CIDR checks, an in-memory magic-byte antivirus scanner, split-pane instructor grading, and a 6:00 AM Morning Watchdog.",
+      actionUrl: "/projects/lms-system",
+      actionLabel: "Inspect LMS System Case Study",
+    };
+  }
+  if (q.includes("texvibe") || q.includes("gst") || q.includes("billing") || q.includes("wpf") || q.includes("erp") || q.includes("dotnet") || q.includes(".net")) {
+    return {
+      title: "TexVibe GST Billing & ERP System",
+      badge: "Desktop ERP · .NET 8 WPF",
+      answer:
+        "TexVibe is a 100% offline multi-company GST billing and ERP desktop system built with C# 12, .NET 8 WPF (MVVM), Entity Framework Core SQLite, and QuestPDF. It supports dual Admin & Cashier terminals, auto CGST/SGST vs IGST state-code routing, and a ~59 MB Windows x64 installer.",
+      actionUrl: "/projects/texvibe-gst-billing",
+      actionLabel: "Inspect TexVibe Case Study",
+    };
+  }
   if (q.includes("college") || q.includes("education") || q.includes("cgpa") || q.includes("school") || q.includes("degree")) {
     return {
       title: "Academic Standing & Degree",
@@ -104,7 +134,7 @@ function getAICopilotAnswer(query: string): CopilotAnswer {
       title: "Industry Experience & History",
       badge: "4 Internships",
       answer:
-        "Livesh has completed 4 software and machine learning internships across Prodigy InfoTech, Cognifyz Technologies, CodSoft, and Oasis Infobyte, specializing in full-stack AI engineering, data preprocessing pipelines, and automated agent reliability testing.",
+        "Livesh has completed 4 industry internships at Chargebee (AI Intern), XARC (XR Developer), Femtosoft Technologies (ML Intern), and Cognifyz Technologies (Power BI Intern), shipping ensemble ML auditing (0.88 R²), Electron + AWS S3 asset pipelines, and executive BI systems.",
       actionUrl: "/experience",
       actionLabel: "Explore Experience Timeline",
     };
@@ -113,7 +143,7 @@ function getAICopilotAnswer(query: string): CopilotAnswer {
     title: "AI Systems Engineering Overview",
     badge: "Portfolio Copilot",
     answer:
-      "Livesh L is an AI Developer specializing in production LLM applications, hybrid RAG (pgvector + BM25), in-process AI security firewalls, and deterministic agent reliability testing. Available for full-time AI roles starting 2026/2027.",
+      "Livesh L is an AI Systems Engineer specializing in production LLM applications, hybrid RAG (pgvector + BM25), in-process AI security firewalls, and deterministic agent reliability testing. Available for immediate & 2027 full-time or co-op AI roles.",
     actionUrl: "/projects",
     actionLabel: "Browse All Projects",
   };
@@ -181,12 +211,17 @@ export const CommandPalette: React.FC = () => {
     };
   }, []);
 
-  // Autofocus input when opened
+  // Autofocus input & lock background scroll when opened
   useEffect(() => {
     if (isOpen) {
+      document.body.style.overflow = "hidden";
       const timer = setTimeout(() => inputRef.current?.focus(), 50);
-      return () => clearTimeout(timer);
+      return () => {
+        document.body.style.overflow = "";
+        clearTimeout(timer);
+      };
     }
+    document.body.style.overflow = "";
   }, [isOpen]);
 
   const handleTriggerCopilot = (question: string) => {
@@ -217,7 +252,7 @@ export const CommandPalette: React.FC = () => {
     list.push({
       id: "pypi-llmfirewall",
       title: "pip install llmfirewall-core",
-      subtitle: "PyPI v1.1.0 · In-process prompt injection & PII firewall (~0.02ms)",
+      subtitle: "PyPI v1.4.0 · In-process prompt injection & PII firewall (~0.02ms)",
       category: "PyPI Packages",
       badge: "PyPI Distribution",
       icon: Package,
@@ -250,6 +285,30 @@ export const CommandPalette: React.FC = () => {
       },
     });
 
+    list.push({
+      id: "pypi-logicfalcon",
+      title: "pip install logicfalcon",
+      subtitle: "PyPI v0.1.5 · AST code review engine with CLI, SDK & MCP",
+      category: "PyPI Packages",
+      badge: "PyPI Distribution",
+      icon: Package,
+      perform: () => {
+        copyToClipboard("pip install logicfalcon", "Copied: pip install logicfalcon");
+      },
+    });
+
+    list.push({
+      id: "pypi-robust-adapt",
+      title: "pip install robust-adapt",
+      subtitle: "PyPI v1.0.0 · Adaptive streaming ML & 8-bit LowMemoryAdamW (343 tests)",
+      category: "PyPI Packages",
+      badge: "PyPI Distribution",
+      icon: Package,
+      perform: () => {
+        copyToClipboard("pip install robust-adapt", "Copied: pip install robust-adapt");
+      },
+    });
+
     // Projects
     PROJECTS.forEach((p) => {
       list.push({
@@ -270,10 +329,8 @@ export const CommandPalette: React.FC = () => {
     // Navigation
     const navItems = [
       { title: "Home / Overview", href: "/" },
-      { title: "AI Engineering Odyssey (7-Stage 3D Journey)", href: "/#odyssey" },
       { title: "Published PyPI Showcase", href: "/#packages" },
-      { title: "All 12 AI Projects Directory", href: "/projects" },
-      { title: "Live Security & RAG Playground", href: "/#security" },
+      { title: "All 16 Projects Directory", href: "/projects" },
       { title: "Professional Experience", href: "/experience" },
       { title: "Engineering Stack & Skills", href: "/skills" },
       { title: "About Background & Education", href: "/about" },

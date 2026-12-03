@@ -54,11 +54,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setIsSubmitting(true);
+
+    // Copy formatted inquiry to clipboard automatically so webmail-only recruiters never lose their draft
+    const formatted = `From: ${formData.name} (${formData.email})\nTopic: ${formData.inquiryType}\n\n${formData.message}`;
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard) {
+        await navigator.clipboard.writeText(formatted);
+        setFormCopied(true);
+      }
+    } catch {
+      // fallback
+    }
 
     setTimeout(() => {
       setIsSubmitting(false);
@@ -72,7 +83,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         `Name: ${formData.name}\nEmail: ${formData.email}\nTopic: ${formData.inquiryType}\n\nMessage:\n${formData.message}`
       );
       window.location.href = `mailto:${PROFILE_LINKS.email}?subject=${subject}&body=${body}`;
-    }, 600);
+    }, 350);
   };
 
   const handleCopyFormattedMessage = async () => {
@@ -108,10 +119,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 32, scale: 0.99 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
           className="glass-card bento-hairline rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden dark:bg-slate-900/60 dark:border-slate-800"
         >
           {/* Subtle diagonal ambient glow within card */}
@@ -128,7 +139,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <span>Direct Inquiries &amp; Opportunities</span>
               </>
             ) : (
-              <span>Direct Communication Channel · Available 2026/2027</span>
+              <span>Direct Communication Channel · Immediate &amp; 2027 Roles</span>
             )}
           </div>
 
@@ -142,7 +153,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </h2>
 
                 <p className="mt-3.5 text-sm sm:text-base text-slate-800 dark:text-slate-200 font-sans leading-relaxed font-medium">
-                  Available for full-time AI Engineering, RAG architectures, in-process security firewalls, or deterministic reliability roles starting 2026/2027.
+                  Available for full-time AI Engineering, RAG architectures, in-process security firewalls, or deterministic reliability roles (immediate &amp; 2027).
                 </p>
 
                 {/* Response SLA & Status */}
@@ -348,11 +359,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         {isSubmitting ? (
                           <>
                             <RefreshCw className="h-4 w-4 animate-spin text-white" />
-                            <span>Opening Email Client...</span>
+                            <span>Preparing Draft &amp; Copying...</span>
                           </>
                         ) : (
                           <>
-                            <span>Send Message via Email</span>
+                            <span>Draft Email &amp; Copy Message</span>
                             <ArrowRight className="h-4 w-4" />
                           </>
                         )}
@@ -372,10 +383,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                       <div>
                         <h4 className="font-sans font-bold text-slate-900 dark:text-white text-lg">
-                          Message Prepared!
+                          Draft Ready &amp; Copied to Clipboard!
                         </h4>
                         <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm mx-auto">
-                          Your email application should have opened automatically. If it didn&rsquo;t, you can copy your formatted message below or send it directly.
+                          We launched your email client and also copied your formatted message to the clipboard so you can paste it into Gmail/Outlook directly if no desktop mail app is configured.
                         </p>
                       </div>
 

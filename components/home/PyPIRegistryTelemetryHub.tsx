@@ -96,6 +96,22 @@ const TELEMETRY_PACKAGES: TelemetryPackage[] = [
     pepyUrl: "https://pepy.tech/project/logicfalcon",
     summary: "AI engineering intelligence engine with Model Context Protocol.",
   },
+  {
+    id: "robust-adapt",
+    distName: "robust-adapt",
+    importName: "robust_adapt",
+    displayName: "ROBUST-ADAPT",
+    category: "Adaptive ML • CPU-First",
+    version: "v1.0.0",
+    accentColor: "from-amber-500 to-orange-600",
+    borderColor: "hover:border-amber-400 dark:hover:border-amber-600",
+    badgeVersionColor: "f59e0b",
+    installCmd: "pip install robust-adapt",
+    pypiUrl: "https://pypi.org/project/robust-adapt/",
+    statsUrl: "https://pypistats.org/packages/robust-adapt",
+    pepyUrl: "https://pepy.tech/project/robust-adapt",
+    summary: "Adaptive streaming ML with concept drift detection and 8-bit LowMemoryAdamW.",
+  },
 ];
 
 export const PyPIRegistryTelemetryHub: React.FC = () => {
