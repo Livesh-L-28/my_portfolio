@@ -20,6 +20,7 @@ import {
   Layers,
   Terminal,
   AlertTriangle,
+  Download,
 } from "lucide-react";
 import { GithubIcon, PythonIcon } from "@/components/ui/Icons";
 import { getProject3DType } from "@/lib/types";
@@ -223,6 +224,19 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
               >
                 <ExternalLink className="h-4 w-4" />
                 <span>{project.links.liveUrl.includes("/releases/") ? "Download Installer (v1.0.0)" : "Launch Live Application"}</span>
+              </a>
+            )}
+
+            {project.links.apkUrl && (
+              <a
+                href={project.links.apkUrl}
+                download="wealthos-release.apk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 px-4 py-2.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-all shadow-sm hover:scale-[1.02]"
+              >
+                <Download className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+                <span>Download Android APK (v0.2.0)</span>
               </a>
             )}
 

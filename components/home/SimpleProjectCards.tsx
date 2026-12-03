@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Cpu,
   Layers,
+  Download,
 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
 import { VideoModal } from "@/components/projects/VideoModal";
@@ -29,6 +30,7 @@ interface ProjectItem {
   keyPoints: string[];
   technologies: string[];
   liveUrl?: string;
+  apkUrl?: string;
   demoVideoUrl?: string;
   githubUrl: string;
   simulatorUrl?: string;
@@ -73,6 +75,25 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
     githubUrl: "https://github.com/Livesh-L-28/AI_Agent_CV",
     liveUrl: "https://sentinel-ai-5uz2.onrender.com",
     simulatorUrl: "/projects/sentinel-ai#security-sandbox",
+  },
+  {
+    id: "wealthos",
+    slug: "wealthos",
+    title: "WealthOS — Financial Intelligence OS",
+    category: "FinTech · Web & Android APK",
+    filterGroup: "ml-fintech",
+    badgeMetric: "💳 Live Web + APK v0.2.0 · 580 Tests",
+    thumbnail: "/images/projects/wealthos.jpg",
+    tagline:
+      "Multi-tenant personal wealth management OS with a PostgreSQL double-entry general ledger (RLS), Next.js 14 Web app, and 59 MB Android release APK.",
+    keyPoints: [
+      "Immutable double-entry ledger (NUMERIC 18,4) with FIFO LTCG/STCG tax engine",
+      "Cross-device offline SQLite/cloud sync across Vercel Web & Expo Android APK",
+    ],
+    technologies: ["Next.js 14", "Expo React Native", "FastAPI", "PostgreSQL RLS", "Celery", "Android APK"],
+    githubUrl: "https://github.com/Livesh-L-28/WealthOS/tree/feature/final-financial-intelligence-production",
+    liveUrl: "https://wealthos-psi-khaki.vercel.app",
+    apkUrl: "https://github.com/Livesh-L-28/WealthOS/raw/feature/final-financial-intelligence-production/release/wealthos-release.apk",
   },
   {
     id: "leviathan",
@@ -184,9 +205,9 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
 ];
 
 const CATEGORY_TABS = [
-  { id: "all", label: "All Featured (8)" },
+  { id: "all", label: "All Featured (9)" },
   { id: "llm-security", label: "⚡ LLM, RAG & Security (2)" },
-  { id: "ml-fintech", label: "📊 Applied ML & FinTech (2)" },
+  { id: "ml-fintech", label: "📊 Applied ML & FinTech (3)" },
   { id: "vr-vision", label: "🥽 Clinical VR & Vision (2)" },
   { id: "fullstack-erp", label: "🏗️ Full-Stack & ERP (2)" },
 ];
@@ -238,7 +259,7 @@ export const SimpleProjectCards: React.FC = () => {
             href="/projects"
             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 shadow-2xs transition-all hover:translate-x-0.5 self-start sm:self-auto shrink-0"
           >
-            <span>All 16 Projects</span>
+            <span>All 17 Projects</span>
             <ArrowRight className="h-3.5 w-3.5 text-indigo-500" />
           </Link>
         </motion.div>
@@ -397,6 +418,20 @@ export const SimpleProjectCards: React.FC = () => {
                     </a>
                   )}
 
+                  {project.apkUrl && (
+                    <a
+                      href={project.apkUrl}
+                      download="wealthos-release.apk"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Download Android APK (v0.2.0 · 59 MB)"
+                      className="inline-flex h-10 sm:h-8 items-center gap-1 rounded-lg border border-violet-300 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/60 px-3 sm:px-2.5 text-[11px] font-mono font-bold text-violet-800 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-900/60 transition-all shadow-2xs"
+                    >
+                      <Download className="h-3 w-3" />
+                      <span>Download APK</span>
+                    </a>
+                  )}
+
                   {project.isVenipuncture ? (
                     <Link
                       href={`/projects/${project.slug}#demos-gallery`}
@@ -439,7 +474,7 @@ export const SimpleProjectCards: React.FC = () => {
             href="/projects"
             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-6 py-2.5 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 shadow-2xs transition-all hover:scale-[1.02]"
           >
-            <span>Browse All 16 Engineering Projects in Directory</span>
+            <span>Browse All 17 Engineering Projects in Directory</span>
             <ArrowRight className="h-3.5 w-3.5 text-indigo-500" />
           </Link>
         </div>

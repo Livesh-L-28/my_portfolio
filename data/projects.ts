@@ -2236,6 +2236,195 @@ export const PROJECTS: ProjectData[] = [
       ],
     },
   },
+  {
+    id: "wealthos",
+    slug: "wealthos",
+    title: "WealthOS",
+    fullName: "WealthOS — Enterprise-Grade Personal Wealth Intelligence Platform",
+    tagline:
+      "Multi-tenant financial intelligence & portfolio OS with double-entry general ledger, Next.js 14 web app, Android APK, and FastAPI backend.",
+    category: "Full Stack",
+    categories: ["Full Stack", "Machine Learning"],
+    featured: true,
+    technologies: [
+      "Next.js 14",
+      "Expo React Native",
+      "FastAPI",
+      "PostgreSQL (RLS)",
+      "Redis + Celery",
+      "TypeScript",
+      "Python",
+      "FIFO Tax Engine",
+      "Argon2id + TOTP MFA",
+      "Android APK",
+    ],
+    keyAchievement:
+      "Live Vercel Web + 59 MB Release APK (v0.2.0) · Double-Entry General Ledger (NUMERIC 18,4) · FIFO LTCG/STCG Tax Engine · 580 Automated Tests",
+    stats: [
+      { label: "Ledger Core", value: "Double-Entry PG RLS" },
+      { label: "Platforms", value: "Web + Android APK" },
+      { label: "Test Suite", value: "580 Passing Tests" },
+      { label: "Release Binary", value: "59 MB APK (v0.2.0)" },
+    ],
+    summary:
+      "An enterprise-grade, multi-tenant personal wealth management and financial intelligence platform uniting bank accounts, investments, FIFO tax accounting, OCR statement ingestion, and an AI financial copilot across Web (Vercel) and Android (APK).",
+    description:
+      "WealthOS is a full-stack modular monolith uniting liquid bank accounts, NSE/BSE equities, mutual funds, bonds, physical assets, and liabilities into an immutable PostgreSQL double-entry general ledger enforced via Row-Level Security (RLS). It ships a Next.js 14 web dashboard deployed on Vercel alongside an offline-first Expo React Native Android release APK with bi-directional cloud ledger snapshot sync, asynchronous Celery OCR statement parsing with a human review gate, FIFO cost-basis LTCG/STCG India tax evaluation, and a ledger-grounded AI Financial Copilot.",
+    links: {
+      githubUrl:
+        "https://github.com/Livesh-L-28/WealthOS/tree/feature/final-financial-intelligence-production",
+      liveUrl: "https://wealthos-psi-khaki.vercel.app",
+      apkUrl:
+        "https://github.com/Livesh-L-28/WealthOS/raw/feature/final-financial-intelligence-production/release/wealthos-release.apk",
+      documentationUrl:
+        "https://github.com/Livesh-L-28/WealthOS/blob/feature/final-financial-intelligence-production/README.md",
+    },
+    thumbnail: "/images/projects/wealthos.jpg",
+    architectureDiagram: {
+      nodes: [
+        {
+          id: "clients",
+          label: "Web & Android Clients",
+          role: "Presentation & Sync",
+          tech: "Next.js 14 + Expo React Native",
+          description:
+            "Vercel-hosted Web App and 59 MB Android release APK with offline-first SQLite/AsyncStorage hydration and cloud ledger sync.",
+        },
+        {
+          id: "api_gateway",
+          label: "FastAPI Modular API",
+          role: "Auth & Routing",
+          tech: "FastAPI + Argon2id + RTR JWT",
+          description:
+            "Versioned /api/v1 REST routers enforcing CSRF protection, TOTP MFA, Email OTP, and rotating refresh token reuse detection.",
+        },
+        {
+          id: "ledger_core",
+          label: "Double-Entry General Ledger",
+          role: "Accounting Engine",
+          tech: "PostgreSQL NUMERIC(18,4) + RLS",
+          description:
+            "Immutable balanced journal entries with period locks, mirror reversals, idempotency keys, and tenant RLS isolation.",
+        },
+        {
+          id: "tax_fifo",
+          label: "FIFO & India Tax Engine",
+          role: "Portfolio Analytics",
+          tech: "Python Domain Services",
+          description:
+            "Computes FIFO cost-basis lots for LTCG/STCG classification, dividend TDS, stock splits, and New vs Old tax regime views.",
+        },
+        {
+          id: "ocr_workers",
+          label: "OCR & AI Copilot Workers",
+          role: "Async Intelligence",
+          tech: "Celery + Redis + MinIO S3",
+          description:
+            "Parses PDF/CSV/receipt statements via Celery with human approval gates and powers strictly ledger-grounded AI Copilot answers.",
+        },
+      ],
+      connections: [
+        { from: "clients", to: "api_gateway", label: "Synced /api/v1 Requests" },
+        { from: "api_gateway", to: "ledger_core", label: "RLS-Scoped Journal Writes" },
+        { from: "ledger_core", to: "tax_fifo", label: "Verified Holdings & Lots" },
+        { from: "api_gateway", to: "ocr_workers", label: "Async Statement Ingestion" },
+        { from: "ocr_workers", to: "ledger_core", label: "Approved Reconciliation" },
+      ],
+    },
+    caseStudy: {
+      problemStatement:
+        "Personal finance tools typically rely on mutable single-entry balance counters that drift under edits, transfers, and corporate actions—and lack unified offline mobile access alongside verifiable LTCG/STCG capital gains accounting.",
+      engineeringGoals: [
+        "Guarantee accounting integrity with an immutable PostgreSQL double-entry ledger at NUMERIC(18, 4) precision and Row-Level Security.",
+        "Deliver unified cross-platform access via a live Next.js 14 Web app on Vercel and a standalone downloadable Android APK (v0.2.0).",
+        "Eliminate AI hallucination risk by grounding the Financial Copilot strictly in verified tenant-scoped ledger aggregates.",
+        "Automate PDF/Excel/receipt statement ingestion asynchronously via Celery workers with mandatory human review before posting.",
+        "Validate financial correctness across backend and monorepo packages with comprehensive automated test suites.",
+      ],
+      systemArchitecture:
+        "Monorepo combining apps/web (Next.js 14 deployed on Vercel), apps/mobile (Expo React Native built into release/wealthos-release.apk), shared TypeScript packages (shared-types, design-tokens, api-client), and a modular FastAPI + PostgreSQL (RLS) + Redis/Celery + MinIO backend.",
+      pipelineSteps: [
+        {
+          step: "01",
+          title: "Hardened Auth & Tenant Provisioning",
+          detail:
+            "Users onboard via Argon2id credentials, Email OTP, and TOTP MFA, receiving isolated PostgreSQL RLS workspaces.",
+        },
+        {
+          step: "02",
+          title: "Offline-First Cross-Device Sync",
+          detail:
+            "Android APK and web clients sync local state snapshots cleanly through /api/v1/sync/ledger-state with zero double-counting.",
+        },
+        {
+          step: "03",
+          title: "Immutable Double-Entry Posting",
+          detail:
+            "Every transfer, expense, or trade writes balanced debit/credit rows protected by idempotency keys and period locks.",
+        },
+        {
+          step: "04",
+          title: "FIFO Lots & Tax Classification",
+          detail:
+            "Investment sells consume FIFO tax lots automatically to separate STCG vs LTCG and evaluate New vs Old tax regimes.",
+        },
+        {
+          step: "05",
+          title: "Async OCR Review & Copilot",
+          detail:
+            "Celery workers extract statement line items for human sign-off before updating balances and feeding the Financial Copilot.",
+        },
+      ],
+      implementationHighlights: [
+        "Engineered PostgreSQL double-entry general ledger with Row-Level Security (RLS), mirror reversals, and transfer-neutral cash-flow metrics.",
+        "Shipped production Next.js 14 deployment on Vercel alongside a verified 59 MB Android release APK (SHA-256 checksummed).",
+        "Implemented rotating refresh tokens (RTR) with reuse detection, Argon2id hashing, CSRF origin checks, and Email OTP login.",
+        "Built shared workspace packages (@wealthos/shared-types, design-tokens, api-client) across web and mobile clients.",
+        "Verified behavior with 374 backend pytest tests and 206 monorepo web/mobile/package tests (580 automated tests total).",
+      ],
+      technicalTradeoffs: [
+        {
+          decision: "Double-entry ledger rows with mirror reversals over mutable account balances",
+          rationale:
+            "Mutable balance columns lose auditability when transfers or splits are edited. Balanced debit/credit postings with period locks guarantee provable consistency.",
+          alternativeRejected: "Single-table transaction logs with cached running balances.",
+        },
+        {
+          decision: "Modular FastAPI monolith + Celery workers over split microservices",
+          rationale:
+            "Shared transactional boundaries between auth, ledger, and FIFO tax lots avoid distributed two-phase commit complexity while isolating heavy OCR jobs in Celery.",
+          alternativeRejected: "Early decomposition into separate microservice databases.",
+        },
+      ],
+      testingAndEvaluation: {
+        methodology:
+          "Combined backend pytest suite (374 tests across ledger invariants, FIFO tax lots, auth, and RLS isolation) and monorepo test suite (206 tests across web, mobile, and shared packages).",
+        testCount: 580,
+        metrics: [
+          "374 passing FastAPI backend pytest tests",
+          "206 passing web, mobile, and shared package tests",
+          "SHA-256 verified 59 MB Android release APK (v0.2.0)",
+        ],
+      },
+      securityReliability: [
+        "Argon2id password hashing paired with NIST SP 800-63B policy validation and TOTP MFA.",
+        "Rotating Refresh Tokens (RTR) with automatic token-reuse revocation and CSRF protection.",
+        "PostgreSQL Row-Level Security (RLS) isolating every tenant ledger at the database layer.",
+        "Human-in-the-loop review gate required before asynchronous OCR extractions mutate the ledger.",
+      ],
+      keyLearnings: [
+        "Enforcing double-entry invariants at the database schema level eliminates entire classes of rounding and reconciliation bugs.",
+        "Sharing strict TypeScript API contracts across Next.js 14 and Expo React Native keeps offline sync and web state aligned.",
+      ],
+      localDeploymentInstructions: [
+        "Live Web App: https://wealthos-psi-khaki.vercel.app",
+        "Android APK (59 MB): https://github.com/Livesh-L-28/WealthOS/raw/feature/final-financial-intelligence-production/release/wealthos-release.apk",
+        "git clone -b feature/final-financial-intelligence-production https://github.com/Livesh-L-28/WealthOS.git",
+        "docker compose up -d postgres redis minio minio-init && cd backend && .venv/bin/uvicorn app.main:app --port 8000",
+        "npm run build:packages && npm run --workspace=@wealthos/web dev",
+      ],
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectData | undefined {

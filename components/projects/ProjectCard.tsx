@@ -17,6 +17,7 @@ import {
   Check,
   Cpu,
   Shield,
+  Download,
 } from "lucide-react";
 import { GithubIcon, PythonIcon } from "@/components/ui/Icons";
 import { ProjectData } from "@/lib/types";
@@ -239,6 +240,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               >
                 <ExternalLink className="h-3 w-3" />
                 <span>{project.links.liveUrl.includes("/releases/") ? "Setup" : "Live"}</span>
+              </a>
+            )}
+
+            {project.links.apkUrl && (
+              <a
+                href={project.links.apkUrl}
+                download="wealthos-release.apk"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Download ${project.title} Android APK`}
+                className="inline-flex h-7 items-center gap-1 rounded-md border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/60 px-2 text-xs font-medium text-violet-800 dark:text-violet-300 hover:bg-violet-100 transition-all active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+              >
+                <Download className="h-3 w-3" />
+                <span>APK</span>
               </a>
             )}
 
@@ -541,6 +556,21 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   <span>{project.links.liveUrl.includes("/releases/") ? "Installer (.exe)" : "Live App"}</span>
+                </a>
+              )}
+
+              {/* Android Release APK */}
+              {project.links.apkUrl && (
+                <a
+                  href={project.links.apkUrl}
+                  download="wealthos-release.apk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Download ${project.title} Android APK`}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-violet-300 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/60 px-3.5 text-xs font-sans font-semibold text-violet-800 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-900 transition-all shadow-2xs hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download APK</span>
                 </a>
               )}
 

@@ -42,6 +42,7 @@ export interface ProjectData {
   links: {
     githubUrl?: string;
     liveUrl?: string;
+    apkUrl?: string;
     pypiUrl?: string;
     publishedPackageName?: string;
     installCommand?: string;
@@ -147,6 +148,7 @@ export function getProject3DType(slug: string): Project3DType {
     case 'stock-price-prediction':
     case 'stock':
     case 'banksight':
+    case 'wealthos':
       return 'stock';
     case 'skill-ascend':
     case 'ai-skill-assistance':

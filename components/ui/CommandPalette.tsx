@@ -109,6 +109,16 @@ function getAICopilotAnswer(query: string): CopilotAnswer {
       actionLabel: "Inspect LMS System Case Study",
     };
   }
+  if (q.includes("wealthos") || q.includes("wealth") || q.includes("ledger") || q.includes("apk") || q.includes("fintech") || q.includes("fifo")) {
+    return {
+      title: "WealthOS — Financial Intelligence & Double-Entry Ledger",
+      badge: "Live Web + Android APK",
+      answer:
+        "WealthOS is a multi-tenant personal wealth management OS uniting a Next.js 14 Web app (live on Vercel), an Expo React Native Android release APK (v0.2.0, 59 MB), and a FastAPI + PostgreSQL (RLS) double-entry ledger with FIFO tax tracking and 580 passing tests.",
+      actionUrl: "/projects/wealthos",
+      actionLabel: "Inspect WealthOS & APK",
+    };
+  }
   if (q.includes("texvibe") || q.includes("gst") || q.includes("billing") || q.includes("wpf") || q.includes("erp") || q.includes("dotnet") || q.includes(".net")) {
     return {
       title: "TexVibe GST Billing & ERP System",
@@ -330,7 +340,7 @@ export const CommandPalette: React.FC = () => {
     const navItems = [
       { title: "Home / Overview", href: "/" },
       { title: "Published PyPI Showcase", href: "/#packages" },
-      { title: "All 16 Projects Directory", href: "/projects" },
+      { title: "All 17 Projects Directory", href: "/projects" },
       { title: "Professional Experience", href: "/experience" },
       { title: "Engineering Stack & Skills", href: "/skills" },
       { title: "About Background & Education", href: "/about" },
