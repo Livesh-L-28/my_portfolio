@@ -202,14 +202,32 @@ const FEATURED_SYSTEMS: ProjectItem[] = [
     githubUrl: "https://github.com/Livesh-L-28/TexVibe-GST-Billing",
     liveUrl: "https://github.com/Livesh-L-28/TexVibe-GST-Billing/releases/tag/v1.0.0",
   },
+  {
+    id: "worksphere",
+    slug: "worksphere",
+    title: "WorkSphere — Multi-Tenant SaaS",
+    category: "Full-Stack & Realtime",
+    filterGroup: "fullstack-erp",
+    badgeMetric: "⚡ Live App · 20 Prisma Models",
+    thumbnail: "/images/projects/worksphere.jpg",
+    tagline:
+      "Enterprise multi-tenant project management and real-time collaboration SaaS built with React 19, Express 5, Prisma 6, Socket.IO, and BullMQ.",
+    keyPoints: [
+      "Zero cross-tenant IDOR disclosure (404) with Argon2id, in-memory JWT & SHA-256 AuditLogs",
+      "Real-time @dnd-kit Kanban sync via transactional outbox, Redis Socket.IO adapter & S3 presigned uploads",
+    ],
+    technologies: ["React 19", "Express 5", "Prisma 6", "PostgreSQL", "Socket.IO", "Redis", "BullMQ"],
+    githubUrl: "https://github.com/Livesh-L-28/worksphere",
+    liveUrl: "https://worksphere-ten-jade.vercel.app",
+  },
 ];
 
 const CATEGORY_TABS = [
-  { id: "all", label: "All Featured (9)" },
+  { id: "all", label: "All Featured (10)" },
   { id: "llm-security", label: "⚡ LLM, RAG & Security (2)" },
   { id: "ml-fintech", label: "📊 Applied ML & FinTech (3)" },
   { id: "vr-vision", label: "🥽 Clinical VR & Vision (2)" },
-  { id: "fullstack-erp", label: "🏗️ Full-Stack & ERP (2)" },
+  { id: "fullstack-erp", label: "🏗️ Full-Stack & ERP (3)" },
 ];
 
 export const SimpleProjectCards: React.FC = () => {
@@ -259,7 +277,7 @@ export const SimpleProjectCards: React.FC = () => {
             href="/projects"
             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 shadow-2xs transition-all hover:translate-x-0.5 self-start sm:self-auto shrink-0"
           >
-            <span>All 17 Projects</span>
+            <span>All 18 Projects</span>
             <ArrowRight className="h-3.5 w-3.5 text-indigo-500" />
           </Link>
         </motion.div>
@@ -474,7 +492,7 @@ export const SimpleProjectCards: React.FC = () => {
             href="/projects"
             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-6 py-2.5 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 shadow-2xs transition-all hover:scale-[1.02]"
           >
-            <span>Browse All 17 Engineering Projects in Directory</span>
+            <span>Browse All 18 Engineering Projects in Directory</span>
             <ArrowRight className="h-3.5 w-3.5 text-indigo-500" />
           </Link>
         </div>

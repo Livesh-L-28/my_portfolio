@@ -156,6 +156,7 @@ export function getProject3DType(slug: string): Project3DType {
     case 'lms_system':
     case 'texvibe-gst-billing':
     case 'texvibe':
+    case 'worksphere':
       return 'skillascend';
     case 'ai-visual-memory':
     case 'visualmemory':

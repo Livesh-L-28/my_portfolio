@@ -2425,6 +2425,191 @@ export const PROJECTS: ProjectData[] = [
       ],
     },
   },
+  {
+    id: "worksphere",
+    slug: "worksphere",
+    title: "WorkSphere",
+    fullName: "WorkSphere — Enterprise Multi-Tenant Project Management & Real-Time Collaboration SaaS",
+    tagline:
+      "Multi-tenant project management and real-time collaboration SaaS with Express 5, Prisma 6, Socket.IO + Redis, BullMQ workers, and React 19.",
+    category: "Full Stack",
+    categories: ["Full Stack", "Developer Infrastructure"],
+    featured: true,
+    technologies: [
+      "React 19",
+      "TypeScript 5",
+      "Express 5",
+      "Prisma 6",
+      "PostgreSQL 16",
+      "Redis 7 + BullMQ",
+      "Socket.IO",
+      "AWS S3",
+      "Argon2id + JWT",
+      "Playwright + Vitest",
+    ],
+    keyAchievement:
+      "Live on Vercel Services · 20 Prisma Models · Socket.IO + Redis Adapter · SHA-256 Hash-Chained Audit Log · Presigned S3 Magic-Byte Verification",
+    stats: [
+      { label: "Database", value: "20 Models / 9 Migrations" },
+      { label: "Realtime", value: "Socket.IO + Redis Outbox" },
+      { label: "Security", value: "Argon2id + SHA-256 Audit" },
+      { label: "Deployment", value: "Live Vercel Services" },
+    ],
+    summary:
+      "An enterprise-grade multi-tenant project management, Kanban workflow, and real-time collaboration SaaS platform built as an npm-workspaces TypeScript modular monolith.",
+    description:
+      "WorkSphere isolates organization workspaces strictly by tenant and enforces hierarchical RBAC across organizations and projects with zero cross-tenant IDOR disclosure (404). It pairs a React 19 + Vite + TanStack Query + @dnd-kit Kanban SPA (with in-memory JWT storage and single-flight Axios refresh interceptors) with an Express 5 + Prisma 6 + PostgreSQL 16 backend, Socket.IO Redis-adapter real-time presence and transactional outbox broadcasts, BullMQ notification/deadline/cleanup queues, three-step presigned S3 attachments with magic-byte verification, formula-safe CSV exports, and advisory-locked SHA-256 hash-chained audit logs.",
+    links: {
+      githubUrl: "https://github.com/Livesh-L-28/worksphere",
+      liveUrl: "https://worksphere-ten-jade.vercel.app",
+      documentationUrl: "https://github.com/Livesh-L-28/worksphere#readme",
+    },
+    thumbnail: "/images/projects/worksphere.jpg",
+    architectureDiagram: {
+      nodes: [
+        {
+          id: "spa_ui",
+          label: "React 19 + Vite SPA",
+          role: "Client & Realtime UI",
+          tech: "React 19 + TanStack Query + @dnd-kit",
+          description:
+            "In-memory Zustand auth store, single-flight token refresh, Kanban drag-and-drop, and Socket.IO presence.",
+        },
+        {
+          id: "express_api",
+          label: "Express 5 Modular API",
+          role: "Auth & RBAC Gateway",
+          tech: "Express 5 + Argon2id + Zod 4",
+          description:
+            "Multi-tenant RBAC middleware, rotating SHA-256 HttpOnly refresh cookies, origin CSRF guard, and Helmet.",
+        },
+        {
+          id: "prisma_pg",
+          label: "PostgreSQL 16 + Prisma 6",
+          role: "Tenant Persistence",
+          tech: "20 Models + Outbox + AuditLog",
+          description:
+            "Stores organizations, projects, task DAG dependencies, optimistic version locks (409), and SHA-256 audit chains.",
+        },
+        {
+          id: "redis_rt",
+          label: "Redis + Socket.IO + BullMQ",
+          role: "Realtime & Async Queues",
+          tech: "ioredis + @socket.io/redis-adapter",
+          description:
+            "Multi-instance realtime broadcasts, transactional outbox relay, user presence, notifications, and deadline workers.",
+        },
+        {
+          id: "s3_storage",
+          label: "AWS S3 Presigned Vault",
+          role: "Secure Attachments",
+          tech: "@aws-sdk/client-s3 + Magic Bytes",
+          description:
+            "Three-step presigned uploads verified server-side via HeadObject size/MIME and file magic-byte signatures.",
+        },
+      ],
+      connections: [
+        { from: "spa_ui", to: "express_api", label: "Authenticated REST + Refresh" },
+        { from: "spa_ui", to: "redis_rt", label: "WebSocket Presence & Updates" },
+        { from: "express_api", to: "prisma_pg", label: "Tenant-Scoped Queries & Audit" },
+        { from: "prisma_pg", to: "redis_rt", label: "Outbox & BullMQ Events" },
+        { from: "express_api", to: "s3_storage", label: "Presigned URL & Verification" },
+      ],
+    },
+    caseStudy: {
+      problemStatement:
+        "Modern project management tools often struggle with strict multi-tenant isolation, stale multi-tab state during concurrent Kanban updates, unverified file uploads, and mutable activity logs that cannot pass enterprise security audits.",
+      engineeringGoals: [
+        "Enforce zero cross-tenant IDOR disclosure (404) with layered organization and project RBAC.",
+        "Prevent concurrent edit overwrites using optimistic concurrency control (409 VERSION_CONFLICT) and transactional outbox broadcasts.",
+        "Keep access tokens strictly in memory with rotating SHA-256 HttpOnly refresh cookies and Origin/Referer CSRF protection.",
+        "Guarantee tamper-evident compliance logging via per-organization advisory-locked SHA-256 hash chains.",
+        "Validate end-to-end reliability across Vitest, Supertest, axe-core accessibility, and Playwright browser journeys.",
+      ],
+      systemArchitecture:
+        "npm-workspaces TypeScript modular monolith separating apps/frontend (React 19 + Vite SPA), apps/backend (Express 5 + Prisma 6 + BullMQ + Socket.IO), and packages/shared (Zod 4 schemas, RBAC matrices, and API contracts), deployed to Vercel Services with Prisma Postgres.",
+      pipelineSteps: [
+        {
+          step: "01",
+          title: "In-Memory Auth & Origin Guard",
+          detail:
+            "Argon2id + HS256 JWT access tokens live only in Zustand memory, paired with rotating SHA-256 HttpOnly cookies and Origin CSRF checks.",
+        },
+        {
+          step: "02",
+          title: "RBAC & DAG Task Workflows",
+          detail:
+            "Enforces organization and project roles across Kanban columns, subtasks, and cycle-detected task dependencies.",
+        },
+        {
+          step: "03",
+          title: "Transactional Outbox & Socket.IO",
+          detail:
+            "Database mutations emit outbox events relayed via @socket.io/redis-adapter for multi-tab presence and live board sync.",
+        },
+        {
+          step: "04",
+          title: "Presigned S3 & BullMQ Workers",
+          detail:
+            "Three-step presigned uploads validate HeadObject MIME/size and magic bytes while BullMQ handles notifications and S3 cleanup.",
+        },
+        {
+          step: "05",
+          title: "SHA-256 Audit Chain & Analytics",
+          detail:
+            "Advisory-locked SHA-256 hash chains record security events alongside Redis-cached dashboards and formula-safe CSV exports.",
+        },
+      ],
+      implementationHighlights: [
+        "Modeled 20 Prisma entities across 9 PostgreSQL migrations including transactional outbox and advisory-locked SHA-256 AuditLog chains.",
+        "Implemented @dnd-kit Kanban boards with optimistic concurrency control (409 VERSION_CONFLICT) and multi-tab Socket.IO presence.",
+        "Secured attachment pipelines with three-step AWS S3 presigned URLs, HeadObject verification, and magic-byte header validation.",
+        "Built Redis-cached organization/project analytics dashboards and formula-injection-safe streamed CSV exports.",
+        "Configured CI/CD GitHub Actions pipelines for Vitest coverage, Playwright E2E Journeys A-E, axe-core checks, and Docker builds.",
+      ],
+      technicalTradeoffs: [
+        {
+          decision: "In-memory Zustand JWT store + rotating HttpOnly cookie over localStorage tokens",
+          rationale:
+            "Storing access tokens in localStorage exposes credentials to XSS. Keeping JWTs in memory with single-flight Axios refresh via HttpOnly cookies eliminates token theft via storage.",
+          alternativeRejected: "Persisting bearer JWTs in browser localStorage or sessionStorage.",
+        },
+        {
+          decision: "Transactional outbox + Redis Socket.IO adapter over direct in-request emits",
+          rationale:
+            "Direct socket emits inside request handlers can fire even if the DB transaction rolls back. Outbox relaying guarantees clients only receive committed state across instances.",
+          alternativeRejected: "Best-effort fire-and-forget Socket.IO broadcasts in controllers.",
+        },
+      ],
+      testingAndEvaluation: {
+        methodology:
+          "Multi-layer automated verification combining Vitest 3 + Supertest API/security regression tests, React Testing Library + axe-core accessibility tests, Playwright live browser E2E Journeys A-E, and k6/Node latency benchmarks.",
+        testCount: 150,
+        metrics: [
+          "Full-stack Vitest, Supertest, axe-core accessibility & Playwright E2E Journeys A-E",
+          "20 Prisma models & 9 database migrations verified in CI",
+          "Cross-tenant IDOR protection & SessionRevocationTracker HTTP+WS tests",
+        ],
+      },
+      securityReliability: [
+        "Argon2id password hashing, HS256 JWTs, and rotating SHA-256 HttpOnly refresh cookies.",
+        "Per-organization advisory-locked SHA-256 hash-chained AuditLog with automatic secret/URL redaction.",
+        "Origin/Referer CSRF guard, Helmet headers, and startup Zod env validation blocking weak secrets in production.",
+        "Formula-safe CSV exports and magic-byte header verification on S3 attachments.",
+      ],
+      keyLearnings: [
+        "Sharing Zod 4 schemas and RBAC matrices in packages/shared keeps frontend permissions and backend enforcement synchronized.",
+        "Advisory-locked hash chains provide verifiable tamper detection on multi-tenant audit logs without external ledger overhead.",
+      ],
+      localDeploymentInstructions: [
+        "Live Web App: https://worksphere-ten-jade.vercel.app",
+        "git clone https://github.com/Livesh-L-28/worksphere.git && cd worksphere",
+        "cp .env.example .env && npm install && npm run docker:up",
+        "npm --workspace=@worksphere/backend run prisma:generate && npm --workspace=@worksphere/backend run prisma:migrate:deploy",
+        "npm run dev (API: http://localhost:4000/api/v1 · SPA: http://localhost:5173)",
+      ],
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectData | undefined {

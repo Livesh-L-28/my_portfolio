@@ -119,6 +119,16 @@ function getAICopilotAnswer(query: string): CopilotAnswer {
       actionLabel: "Inspect WealthOS & APK",
     };
   }
+  if (q.includes("worksphere") || q.includes("kanban") || q.includes("saas") || q.includes("socket") || q.includes("bullmq") || q.includes("multi-tenant")) {
+    return {
+      title: "WorkSphere — Multi-Tenant Project & Collaboration SaaS",
+      badge: "Live on Vercel Services",
+      answer:
+        "WorkSphere is an enterprise multi-tenant project management SaaS built with React 19, Vite, Express 5, Prisma 6 (20 models, 9 migrations), PostgreSQL 16, Socket.IO + Redis adapter, BullMQ, AWS S3 presigned magic-byte uploads, and SHA-256 hash-chained AuditLogs.",
+      actionUrl: "/projects/worksphere",
+      actionLabel: "Inspect WorkSphere Case Study",
+    };
+  }
   if (q.includes("texvibe") || q.includes("gst") || q.includes("billing") || q.includes("wpf") || q.includes("erp") || q.includes("dotnet") || q.includes(".net")) {
     return {
       title: "TexVibe GST Billing & ERP System",
@@ -340,7 +350,7 @@ export const CommandPalette: React.FC = () => {
     const navItems = [
       { title: "Home / Overview", href: "/" },
       { title: "Published PyPI Showcase", href: "/#packages" },
-      { title: "All 17 Projects Directory", href: "/projects" },
+      { title: "All 18 Projects Directory", href: "/projects" },
       { title: "Professional Experience", href: "/experience" },
       { title: "Engineering Stack & Skills", href: "/skills" },
       { title: "About Background & Education", href: "/about" },
